@@ -3,353 +3,2982 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Csináld Magad Műhely Mátraderecske | Szerelőállás és emelő bérlés</title>
-  <meta name="description"
-    content="Csináld Magad Műhely Mátraderecskén: bérelhető szerelőállás, emelő, szerszámok, diagnosztika és kérhető szakmai segítség. Foglalj pontos napot és időpontot online.">
-  <meta name="keywords"
-    content="csináld magad műhely, bérelhető autószerelő műhely, szerelőállás bérlés, emelő bérlés, autószerelő műhely Mátraderecske, szerszám bérlés, autó szerelés">
-  <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#080d13">
-  <link rel="canonical" href="https://www.csinaldmagadmuhely.hu/">
-  <link rel="icon" type="image/png" href="logojo.png">
-  <meta property="og:title" content="Csináld Magad Műhely - Te szerelsz, mi adjuk a műhelyt.">
-  <meta property="og:description"
-    content="Bérelhető szerelőállás, emelő, szerszámok és szakmai segítség Mátraderecskén.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="hu_HU">
-  <meta property="og:url" content="https://www.csinaldmagadmuhely.hu/">
-  <meta property="og:image" content="https://www.csinaldmagadmuhely.hu/logojo.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Csináld Magad Műhely - Mátraderecske">
-  <meta name="twitter:description" content="Szerelőállás, emelő, szerszámok és segítség egy helyen.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d0d">
+  <title>little node · Személyes vezérlőpult</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #141718;
+      --surface: #1b1e20;
+      --line: #303537;
+      --text: #edf1eb;
+      --muted: #aeb8b9;
+      --accent: #d3eda8;
+      --soft: #293224
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+      outline-offset: 4px
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent)
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    button:disabled {
+      cursor: not-allowed
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0
+    }
+
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      line-height: 1.25
+    }
+
+    h2 {
+      font-size: 18px
+    }
+
+    h3 {
+      font-size: 16px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .small {
+      font-size: 12px
+    }
+
+    .accent {
+      color: var(--accent)
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .between {
+      justify-content: space-between
+    }
+
+    .wrap {
+      flex-wrap: wrap
+    }
+
+    .btn {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 15px;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 550
+    }
+
+    .btn:hover {
+      background: #ffffff0c
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #25311c
+    }
+
+    .btn.secondary {
+      background: #ffffff08;
+      border-color: var(--line)
+    }
+
+    .btn.danger {
+      color: #ffb7b7
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 13px
+    }
+
+    .badge {
+      font-size: 12px;
+      color: #c4d7b4;
+      background: #263022;
+      border: 1px solid #3a4732;
+      border-radius: 20px;
+      padding: 4px 10px
+    }
+
+    .count {
+      font-size: 12px;
+      border: 1px solid var(--line);
+      padding: 1px 7px;
+      border-radius: 5px;
+      color: var(--muted)
+    }
+
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 6px
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #b5c1ac;
+      margin-bottom: 10px
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px
+    }
+
+    aside {
+      width: 234px;
+      position: fixed;
+      inset: 0 auto 0 0;
+      background: #191c1e;
+      border-right: 1px solid var(--line);
+      padding: 25px 20px;
+      display: flex;
+      flex-direction: column;
+      z-index: 30
+    }
+
+    .brand {
+      font-size: 24px;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 48px;
+      min-height: 44px
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 37px;
+      height: 37px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #27371b
+    }
+
+    .nav-label {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      padding: 0 12px;
+      margin-bottom: 12px
+    }
+
+    nav {
+      display: grid;
+      gap: 7px
+    }
+
+    nav .btn {
+      justify-content: flex-start;
+      color: var(--muted);
+      width: 100%
+    }
+
+    nav .btn.active {
+      background: #30392a;
+      color: var(--accent)
+    }
+
+    nav .count {
+      margin-left: auto
+    }
+
+    .aside-bottom {
+      margin-top: auto;
+      padding-top: 40px
+    }
+
+    .private-note {
+      padding: 16px;
+      background: #22291f;
+      border: 1px solid #343e2e;
+      border-radius: 11px
+    }
+
+    .private-note p {
+      font-size: 12px;
+      color: #b7c1af;
+      margin-top: 7px
+    }
+
+    .profile {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      margin-top: 16px
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      background: #343e2c;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--accent)
+    }
+
+    .main {
+      margin-left: 234px;
+      min-width: 0
+    }
+
+    header {
+      height: 78px;
+      padding: 0 36px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px
+    }
+
+    main {
+      max-width: 1500px;
+      margin: auto;
+      padding: 34px 36px
+    }
+
+    .heading {
+      margin-bottom: 30px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px
+    }
+
+    .stat {
+      padding: 20px;
+      min-width: 0
+    }
+
+    .stat-value {
+      font-size: 27px;
+      letter-spacing: -1px;
+      font-weight: 600;
+      margin-top: 15px
+    }
+
+    .stat .small {
+      margin-top: 5px
+    }
+
+    .bar {
+      margin-top: 12px;
+      height: 4px;
+      background: #353c30;
+      border-radius: 5px
+    }
+
+    .bar span {
+      display: block;
+      width: 22%;
+      height: 4px;
+      border-radius: 5px;
+      background: var(--accent)
+    }
+
+    .section {
+      margin-bottom: 32px
+    }
+
+    .section-title {
+      margin-bottom: 17px
+    }
+
+    .favorites {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px
+    }
+
+    .favorite {
+      position: relative;
+      min-width: 0;
+      transition: border-color .2s
+    }
+
+    .favorite:hover {
+      border-color: #70825c
+    }
+
+    .favorite>a {
+      min-height: 151px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 12px
+    }
+
+    .favorite-name {
+      font-weight: 550;
+      font-size: 14px;
+      text-align: center;
+      overflow-wrap: anywhere
+    }
+
+    .symbol {
+      height: 42px;
+      width: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #ffffff08;
+      font-size: 27px;
+      font-weight: 650;
+      margin-bottom: 12px
+    }
+
+    .edit-link {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      padding: 12px;
+      color: #aeb8b9
+    }
+
+    .edit-link .icon {
+      width: 14px;
+      height: 14px
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px
+    }
+
+    .project {
+      overflow: hidden;
+      min-width: 0
+    }
+
+    .preview {
+      height: 162px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      background: #dedbd2
+    }
+
+    .preview.weather {
+      background: #adc8db
+    }
+
+    .preview.network {
+      background: #183027
+    }
+
+    .preview .badge {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      font-size: 12px
+    }
+
+    .mock-page {
+      transform: rotate(-4deg);
+      background: #f7f4eb;
+      color: #263125;
+      width: 100%;
+      padding: 17px;
+      border-radius: 5px;
+      box-shadow: 0 12px 25px #0002
+    }
+
+    .mock-title {
+      font: italic 34px/1.05 Georgia, serif;
+      margin-top: 15px;
+      letter-spacing: -1px
+    }
+
+    .weather-box {
+      width: 190px;
+      border-radius: 12px;
+      border: 1px solid #ffffff66;
+      background: #ffffff44;
+      padding: 15px;
+      color: #253d52;
+      box-shadow: 0 10px 20px #293c4c20
+    }
+
+    .terminal-box {
+      background: #102019;
+      border: 1px solid #41614b;
+      border-radius: 8px;
+      padding: 15px;
+      width: 100%;
+      font: 12px/1.8 monospace;
+      color: #b0ccab
+    }
+
+    .project-info {
+      padding: 20px
+    }
+
+    .project-info p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      min-height: 48px;
+      margin-top: 8px
+    }
+
+    .project-info .row {
+      margin-top: 15px
+    }
+
+    .tag {
+      font-size: 12px;
+      background: #2c3031;
+      border-radius: 5px;
+      padding: 4px 8px;
+      color: #c2cacc
+    }
+
+    .lower {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px
+    }
+
+    .recent {
+      padding: 21px
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      padding: 16px 0;
+      min-height: 76px
+    }
+
+    .recent-item:first-of-type {
+      margin-top: 17px
+    }
+
+    .icon-box {
+      height: 40px;
+      width: 40px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      color: var(--accent);
+      flex-shrink: 0
+    }
+
+    .promo {
+      padding: 25px;
+      background: #252e21;
+      border-color: #3c4933;
+      position: relative;
+      overflow: hidden
+    }
+
+    .promo:after {
+      content: "✳";
+      font-size: 180px;
+      line-height: 1;
+      position: absolute;
+      right: -15px;
+      bottom: -45px;
+      color: #35442b;
+      pointer-events: none
+    }
+
+    .promo>* {
+      position: relative;
+      z-index: 1
+    }
+
+    .promo p {
+      font-size: 14px;
+      color: #c0cfb3;
+      max-width: 300px;
+      margin: 10px 0 17px;
+      line-height: 1.7
+    }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .mobile-toggle {
+      display: none
+    }
+
+    .screen[hidden] {
+      display: none
+    }
+
+    .toolbar {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    input:not([type=checkbox]),
+    textarea,
+    select {
+      width: 100%;
+      min-height: 44px;
+      background: #171a1b;
+      color: var(--text);
+      border: 1px solid #3a4042;
+      border-radius: 8px;
+      padding: 11px 12px
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9da7a9
+    }
+
+    label.field {
+      display: block;
+      font-size: 14px;
+      color: #c6cdce;
+      margin-bottom: 17px
+    }
+
+    label.field input,
+    label.field select,
+    label.field textarea {
+      margin-top: 7px
+    }
+
+    .toolbar select {
+      width: auto;
+      max-width: 220px
+    }
+
+    .empty {
+      padding: 35px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px
+    }
+
+    .generator {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start
+    }
+
+    .config-form {
+      padding: 24px
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 25px
+    }
+
+    .tabs .btn {
+      padding: 9px 12px
+    }
+
+    .tabs [aria-selected=true] {
+      background: var(--accent);
+      color: #25311c
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px
+    }
+
+    .span-two {
+      grid-column: 1/-1
+    }
+
+    .toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 12px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #2b3031
+    }
+
+    .toggle input {
+      accent-color: var(--accent);
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      margin-top: 2px
+    }
+
+    .toggle small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px
+    }
+
+    .code-header {
+      padding: 15px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    pre {
+      margin: 0;
+      padding: 24px;
+      overflow: auto;
+      max-height: 750px;
+      font: 14px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #cee3b2;
+      tab-size: 2
+    }
+
+    .notice {
+      padding: 14px;
+      border: 1px solid #46543a;
+      background: #252e21;
+      border-radius: 9px;
+      font-size: 14px;
+      color: #c8d7bb;
+      line-height: 1.7;
+      margin-top: 20px
+    }
+
+    .warning {
+      color: #f2d1a0;
+      border-color: #655435;
+      background: #30291f
+    }
+
+    .errors {
+      font-size: 14px;
+      color: #ffc5ad;
+      padding: 0 20px 15px;
+      white-space: pre-line
+    }
+
+    .settings-panel {
+      max-width: 700px;
+      padding: 25px
+    }
+
+    .settings-panel h2 {
+      margin-bottom: 22px
+    }
+
+    dialog {
+      padding: 25px;
+      border: 1px solid #434b3c;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      width: min(460px, calc(100% - 32px));
+      max-height: 90vh;
+      overflow: auto;
+      box-shadow: 0 25px 80px #0008
+    }
+
+    dialog::backdrop {
+      background: #000b
+    }
+
+    dialog .row:first-child {
+      margin-bottom: 20px
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 90vw;
+      background: #2d3b24;
+      border: 1px solid #6a8057;
+      color: #e0efcf;
+      padding: 14px 22px;
+      border-radius: 11px;
+      z-index: 80;
+      box-shadow: 0 5px 25px #0006;
+      font-size: 14px
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0)
+    }
+
+    .spacer {
+      flex: 1;
+      min-width: 0
+    }
+
+    @media(min-width:1280px) {
+      main {
+        padding: 36px
+      }
+
+      .generator {
+        grid-template-columns: 1fr 1.08fr
+      }
+    }
+
+    @media(max-width:1100px) {
+      .favorites {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .lower {
+        grid-template-columns: 1fr
+      }
+
+      .generator {
+        grid-template-columns: 1fr
+      }
+
+      .projects .project:last-child {
+        grid-column: auto
+      }
+    }
+
+    @media(max-width:1023px) {
+      aside {
+        transform: translateX(-100%)
+      }
+
+      aside.open {
+        transform: translateX(0);
+        box-shadow: 0 0 0 100vmax #0009
+      }
+
+      .main {
+        margin-left: 0
+      }
+
+      .mobile-toggle {
+        display: inline-flex
+      }
+
+      header {
+        padding: 0 24px
+      }
+
+      main {
+        padding: 28px 24px
+      }
+    }
+
+    @media(max-width:799px) {
+      h1 {
+        font-size: 27px
+      }
+
+      .heading {
+        align-items: flex-start
+      }
+
+      .date {
+        display: none
+      }
+
+      .projects {
+        grid-template-columns: 1fr
+      }
+
+      .fields-grid {
+        grid-template-columns: 1fr
+      }
+
+      .span-two {
+        grid-column: auto
+      }
+
+      .header-status {
+        display: none
+      }
+
+      .favorites {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .btn {
+        padding: 10px 12px
+      }
+
+      .stat {
+        padding: 16px
+      }
+
+      .stat-value {
+        font-size: 23px
+      }
+
+      main {
+        padding: 25px 18px
+      }
+
+      .config-form {
+        padding: 18px
+      }
+
+      .code-header {
+        flex-wrap: wrap
+      }
+    }
+
+    @media(max-width:400px) {
+      .favorites {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .stats {
+        grid-template-columns: 1fr
+      }
+
+      .breadcrumb {
+        font-size: 12px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .search-hub {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 17px 20px;
+      margin-bottom: 29px
+    }
+
+    .search-hub form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .search-hub input {
+      flex: 1;
+      min-width: 160px;
+      width: auto
+    }
+
+    .engine-buttons {
+      display: flex;
+      gap: 3px
+    }
+
+    .engine-buttons [aria-pressed=true] {
+      background: var(--soft);
+      color: var(--accent);
+      border-color: #566948
+    }
+
+    .clock {
+      text-align: right;
+      font-variant-numeric: tabular-nums
+    }
+
+    .clock time {
+      display: block;
+      font-size: 27px;
+      letter-spacing: 1px
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start
+    }
+
+    .tool-card {
+      padding: 24px;
+      min-width: 0
+    }
+
+    .tool-card h2 {
+      margin-bottom: 8px
+    }
+
+    .tool-card>p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px
+    }
+
+    .tool-wide {
+      grid-column: 1/-1
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      overflow: hidden;
+      margin-top: 18px;
+      background: var(--line)
+    }
+
+    .result {
+      padding: 12px 14px;
+      background: #202426;
+      min-width: 0
+    }
+
+    .result dt {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px
+    }
+
+    .result dd {
+      font-size: 15px;
+      margin: 0;
+      font-family: ui-monospace, monospace;
+      overflow-wrap: anywhere
+    }
+
+    .tool-card textarea {
+      resize: vertical;
+      min-height: 220px;
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+      line-height: 1.7
+    }
+
+    .password-output {
+      font: 17px/1.7 ui-monospace, monospace;
+      overflow-wrap: anywhere;
+      border: 1px dashed #516240;
+      background: #242d20;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 18px 0;
+      min-height: 65px;
+      user-select: all
+    }
+
+    .preset-bar {
+      padding: 17px 20px;
+      margin-bottom: 20px
+    }
+
+    .preset-bar select {
+      flex: 1;
+      min-width: 150px;
+      width: auto
+    }
+
+    .preset-bar input {
+      max-width: 200px
+    }
+
+    .mask-hint {
+      display: block;
+      color: var(--accent);
+      font-size: 12px;
+      margin-top: 7px
+    }
+
+    .config-form textarea {
+      min-height: 100px;
+      resize: vertical;
+      font: 14px/1.6 ui-monospace, monospace
+    }
+
+    .cheatsheet {
+      margin-top: 24px;
+      padding: 20px
+    }
+
+    .cheatsheet summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: #f2d1a0;
+      font-weight: 600
+    }
+
+    .cheatsheet pre {
+      font-size: 14px;
+      white-space: pre-wrap;
+      padding: 16px 0
+    }
+
+    .config-form {
+      min-width: 0
+    }
+
+    .generator>section {
+      min-width: 0
+    }
+
+    .btn:disabled {
+      color: #a6afa1;
+      background: #30372b;
+      border-color: #414b39
+    }
+
+    .note-status {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 24px;
+      margin-top: 8px
+    }
+
+    html {
+      overflow-x: hidden
+    }
+
+    @media(max-width:799px) {
+      .search-hub {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 15px
+      }
+
+      .clock {
+        text-align: left;
+        display: flex;
+        gap: 16px;
+        align-items: center
+      }
+
+      .clock time {
+        font-size: 23px
+      }
+
+      .tool-grid {
+        grid-template-columns: 1fr
+      }
+
+      .tool-wide {
+        grid-column: auto
+      }
+
+      .preset-bar input {
+        max-width: none;
+        flex: 1
+      }
+
+      .engine-buttons .btn {
+        padding: 9px
+      }
+
+      .tool-card {
+        padding: 19px
+      }
+    }
+
+    /* A referencia kompakt, grafitszürke munkaterülete. Nincs külső stílusfüggőség. */
+    :root {
+      --bg: #0a0d0d;
+      --surface: #141819;
+      --line: #252b2b;
+      --text: #f2f5f6;
+      --muted: #a9b5bf;
+      --accent: #d3ff78;
+      --soft: #252f1d
+    }
+
+    body {
+      background-color: #222527;
+      background-image: radial-gradient(#454b48 1px, transparent 1px);
+      background-size: 13px 13px;
+      padding: 12px
+    }
+
+    .main {
+      background: var(--bg);
+      margin-left: 222px;
+      min-height: calc(100vh - 24px);
+      border: 1px solid #59605a;
+      border-left: 0;
+      border-radius: 0 15px 15px 0;
+      overflow: hidden
+    }
+
+    aside {
+      left: 12px;
+      top: 12px;
+      bottom: 12px;
+      width: 222px;
+      padding: 23px 17px;
+      background: #0f1313;
+      border: 1px solid #59605a;
+      border-right: 1px solid #252b2b;
+      border-radius: 15px 0 0 15px
+    }
+
+    .brand {
+      font-size: 22px;
+      margin: 0 6px 35px;
+      gap: 10px;
+      letter-spacing: -.7px
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 37px;
+      border-radius: 7px;
+      box-shadow: 0 0 20px #cfff6624
+    }
+
+    .brand .muted {
+      color: var(--accent);
+      font-weight: 650
+    }
+
+    .brand b {
+      font-weight: 750
+    }
+
+    .nav-label {
+      padding-left: 10px;
+      font-size: 12px;
+      margin-bottom: 8px
+    }
+
+    nav {
+      gap: 3px
+    }
+
+    nav .btn {
+      border-radius: 8px;
+      font-size: 14px;
+      padding: 9px 10px;
+      gap: 10px
+    }
+
+    nav .btn.active {
+      border: 1px solid #3b482b;
+      background: #252e1e;
+      color: var(--accent)
+    }
+
+    nav .icon {
+      width: 17px;
+      height: 17px
+    }
+
+    nav .count {
+      border: 0;
+      background: #242b2a;
+      padding: 0 5px;
+      border-radius: 20px
+    }
+
+    .private-note {
+      display: none
+    }
+
+    .aside-bottom>a {
+      font-size: 14px
+    }
+
+    .profile {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 8px;
+      gap: 9px;
+      background: #151a1b
+    }
+
+    .profile #profile-name {
+      font-size: 12px !important
+    }
+
+    .profile .small {
+      font-size: 12px
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      font-size: 12px
+    }
+
+    header {
+      height: auto;
+      min-height: 70px;
+      padding: 10px 30px;
+      background: #0e1212;
+      gap: 12px
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      flex: 1;
+      gap: 12px
+    }
+
+    .search-hub {
+      display: flex;
+      justify-content: space-between;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      margin: 0;
+      padding: 0;
+      gap: 15px;
+      width: 100%
+    }
+
+    .search-hub form {
+      position: relative;
+      flex: 1;
+      max-width: 660px;
+      gap: 5px;
+      border: 1px solid #242b2a;
+      border-radius: 24px;
+      background: #151a1a;
+      padding: 0 7px 0 13px;
+      flex-wrap: nowrap
+    }
+
+    .search-hub form>.icon {
+      width: 16px;
+      height: 16px;
+      color: var(--muted)
+    }
+
+    .search-hub input {
+      border: 0 !important;
+      background: transparent !important;
+      min-height: 44px;
+      font-size: 12px;
+      padding: 10px 5px;
+      min-width: 80px
+    }
+
+    .search-hub form>.primary {
+      padding: 0;
+      width: 35px;
+      min-height: 35px;
+      background: transparent;
+      color: var(--accent);
+      flex-shrink: 0
+    }
+
+    .search-hub .engine-buttons {
+      gap: 0
+    }
+
+    .engine-buttons .btn {
+      min-height: 36px;
+      padding: 5px 7px;
+      font-size: 12px;
+      border-radius: 20px
+    }
+
+    .engine-buttons [aria-pressed=true] {
+      background: #27331c;
+      border: 0
+    }
+
+    .clock {
+      background: #25321c;
+      border: 1px solid #3b4d28;
+      border-radius: 25px;
+      padding: 5px 12px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent)
+    }
+
+    .clock:before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px #b9f26d55
+    }
+
+    .clock time {
+      font: 600 12px/1.5 ui-monospace, monospace;
+      letter-spacing: .5px
+    }
+
+    .clock .small {
+      color: #d0e5ae;
+      font-size: 12px
+    }
+
+    .clock #clock-date {
+      max-width: 138px;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    #notification-button {
+      padding: 7px;
+      min-height: 36px
+    }
+
+    .breadcrumb {
+      display: none
+    }
+
+    main {
+      max-width: 1320px;
+      padding: 32px 30px 24px
+    }
+
+    .heading {
+      margin-bottom: 26px;
+      gap: 16px
+    }
+
+    h1 {
+      font-size: 29px;
+      font-weight: 750;
+      letter-spacing: -1.2px
+    }
+
+    #eyebrow {
+      display: none
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 14px
+    }
+
+    .date {
+      display: none
+    }
+
+    .heading-cta {
+      box-shadow: 0 0 22px #d3ff781c;
+      font-size: 14px;
+      border-radius: 7px
+    }
+
+    body:not([data-view="attekintes"]) .heading-cta {
+      display: none
+    }
+
+    .stats {
+      gap: 14px;
+      margin-bottom: 31px
+    }
+
+    .panel {
+      border-radius: 12px;
+      border-color: #222929
+    }
+
+    .stat {
+      padding: 19px 17px;
+      min-height: 161px
+    }
+
+    .stat>.row .icon {
+      width: 29px;
+      height: 29px;
+      padding: 6px;
+      border-radius: 7px;
+      background: #20291b;
+      color: var(--accent)
+    }
+
+    .stat-value {
+      margin-top: 14px;
+      font-size: 27px;
+      font-weight: 750;
+      line-height: 1.3;
+      letter-spacing: -.7px
+    }
+
+    .stat .small {
+      line-height: 1.6;
+      color: #9fadb3
+    }
+
+    .stat small {
+      font-size: 14px
+    }
+
+    .stat .row {
+      font-size: 12px !important
+    }
+
+    h2 {
+      font-size: 18px;
+      letter-spacing: -.45px
+    }
+
+    .section {
+      margin-bottom: 30px
+    }
+
+    .section-title {
+      margin-bottom: 16px
+    }
+
+    .count {
+      font-size: 12px;
+      border: 0;
+      background: #1c2222;
+      padding: 2px 7px;
+      border-radius: 20px
+    }
+
+    .favorites {
+      gap: 12px
+    }
+
+    .favorite>a {
+      min-height: 145px;
+      padding: 20px 10px
+    }
+
+    .symbol {
+      height: 39px;
+      width: 39px;
+      border-radius: 9px;
+      font-size: 24px;
+      background: #222728;
+      border: 1px solid #2c3232
+    }
+
+    .favorite-name {
+      font-weight: 650
+    }
+
+    .favorite .small {
+      font-size: 12px;
+      text-align: center
+    }
+
+    .edit-link {
+      color: #a3b0ab;
+      right: 0;
+      top: 0
+    }
+
+    .favorite .edit-link {
+      visibility: hidden
+    }
+
+    .favorite:hover .edit-link,
+    .favorite:focus-within .edit-link {
+      visibility: visible
+    }
+
+    .projects {
+      gap: 18px
+    }
+
+    .preview {
+      height: 158px;
+      padding: 19px;
+      background: #172022;
+      border-bottom: 1px solid #242c2a
+    }
+
+    .preview.weather {
+      background: linear-gradient(140deg, #1c2d49, #102031)
+    }
+
+    .preview.network {
+      background: #10261d
+    }
+
+    .preview .badge {
+      border: 1px solid #3b4543;
+      color: #dce6e4;
+      background: #0c1213;
+      top: 10px;
+      right: 10px;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 4px
+    }
+
+    .terminal-box {
+      padding: 14px;
+      color: #b5d4d7;
+      background: #0b1316;
+      border: 1px solid #344746;
+      box-shadow: none;
+      overflow: hidden;
+      font-size: 12px;
+      min-height: 104px
+    }
+
+    .terminal-box p {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .hotel-preview {
+      text-align: center;
+      color: #d7e5f1
+    }
+
+    .hotel-preview .stars {
+      font-size: 27px;
+      letter-spacing: 3px;
+      color: #f0dc9d
+    }
+
+    .hotel-preview p {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-top: 8px
+    }
+
+    .project-info {
+      padding: 18px 17px 12px
+    }
+
+    .project-info h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.4px
+    }
+
+    .project-info p {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 67px
+    }
+
+    .project-info .row {
+      border-top: 1px solid #262d2b;
+      margin-top: 17px;
+      padding-top: 6px;
+      gap: 5px
+    }
+
+    .project-info .btn {
+      padding: 8px 0;
+      font-size: 12px;
+      gap: 5px
+    }
+
+    .project-info .icon {
+      width: 13px;
+      height: 13px
+    }
+
+    .tag {
+      background: #202728;
+      color: #bac7cc;
+      font: 12px/1.5 ui-monospace, monospace;
+      padding: 3px 6px
+    }
+
+    .project-date {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #a4b2b7;
+      margin-top: 11px
+    }
+
+    .project-date .icon {
+      width: 13px;
+      height: 13px
+    }
+
+    .lower {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px
+    }
+
+    .promo {
+      background: linear-gradient(120deg, #192517, #111b16);
+      border-color: #2e3b26;
+      min-height: 245px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 25px
+    }
+
+    .promo:after {
+      content: "⌘";
+      color: #24331f;
+      right: -10px;
+      bottom: -30px;
+      font-size: 205px
+    }
+
+    .promo .eyebrow {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: .5px
+    }
+
+    .promo h2 {
+      font-size: 21px
+    }
+
+    .promo p {
+      max-width: 400px;
+      color: #bfd49b;
+      margin-bottom: 25px
+    }
+
+    .promo .btn {
+      margin-top: auto;
+      font-size: 14px;
+      border-radius: 7px;
+      box-shadow: 0 0 15px #d3ff7818
+    }
+
+    .quick-subnet {
+      padding: 23px;
+      background: #14191a
+    }
+
+    .quick-subnet .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .5px;
+      margin-bottom: 5px
+    }
+
+    .quick-subnet p {
+      font-size: 14px;
+      margin: 7px 0 15px;
+      color: var(--muted)
+    }
+
+    .quick-subnet input {
+      min-height: 42px;
+      background: #0d1213;
+      border-color: #293330;
+      font: 14px ui-monospace, monospace
+    }
+
+    .quick-results {
+      font: 12px/1.9 ui-monospace, monospace;
+      background: #0d1213;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 6px
+    }
+
+    .quick-results>div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px
+    }
+
+    .quick-results span {
+      color: #acbbc1
+    }
+
+    .quick-results strong {
+      color: var(--accent);
+      font-weight: 500;
+      text-align: right
+    }
+
+    .quick-results .quick-error {
+      color: #ffbea7
+    }
+
+    .quick-subnet a {
+      margin-top: 8px;
+      font-size: 12px;
+      min-height: 36px
+    }
+
+    footer {
+      margin-top: 25px
+    }
+
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 17px 0 25px
+    }
+
+    .starter-card {
+      position: relative;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 156px;
+      border: 1px solid #364f49;
+      border-radius: 12px;
+      padding: 19px;
+      background: linear-gradient(125deg, #152c28, #13201e);
+      color: #b3ede0;
+      transition: border-color .2s, transform .2s
+    }
+
+    .starter-card:nth-child(2) {
+      border-color: #3b4f74;
+      background: linear-gradient(125deg, #19283e, #17202d);
+      color: #b4d4ff
+    }
+
+    .starter-card:nth-child(3) {
+      border-color: #59486e;
+      background: linear-gradient(125deg, #2c203b, #211a2d);
+      color: #e1c5ff
+    }
+
+    .starter-card:hover {
+      transform: translateY(-2px);
+      border-color: currentColor
+    }
+
+    .starter-card .row {
+      justify-content: space-between
+    }
+
+    .starter-card strong {
+      color: var(--text);
+      font-size: 17px
+    }
+
+    .starter-card p {
+      font-size: 14px;
+      line-height: 1.6
+    }
+
+    .starter-card .small {
+      margin-top: auto
+    }
+
+    .starter-card[aria-pressed=true] {
+      outline: 2px solid currentColor;
+      outline-offset: 2px
+    }
+
+    .config-intro {
+      margin-bottom: 10px
+    }
+
+    .config-intro p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 5px
+    }
+
+    .tabs .btn {
+      border: 1px solid var(--tab-color, #a4d9ff);
+      color: var(--tab-color, #a4d9ff);
+      background: color-mix(in srgb, var(--tab-color, #a4d9ff) 7%, transparent);
+      font-size: 12px
+    }
+
+    .tabs .btn[aria-selected=true] {
+      background: var(--tab-color, #a4d9ff);
+      color: #101b1b;
+      box-shadow: 0 0 15px #b7edff12
+    }
+
+    .code-header {
+      background: #121c1a;
+      border-radius: 12px 12px 0 0
+    }
+
+    .code-header>span:before {
+      content: "● ● ●";
+      color: #7ba992;
+      margin-right: 14px;
+      letter-spacing: 3px
+    }
+
+    .config-form {
+      border-top: 2px solid #8dccb5
+    }
+
+    #config-output {
+      color: #b7e9ca;
+      background: #0e1414
+    }
+
+    .preset-bar {
+      background: #151a20;
+      border-color: #323a47
+    }
+
+    .preset-bar .accent {
+      color: #b8d5ff
+    }
+
+    @media(min-width:1101px) {
+      .favorites {
+        grid-template-columns: repeat(6, minmax(0, 1fr))
+      }
+    }
+
+    @media(min-width:1024px) and (max-width:1200px) {
+      aside {
+        width: 205px
+      }
+
+      .main {
+        margin-left: 205px
+      }
+
+      header {
+        padding: 9px 23px
+      }
+
+      main {
+        padding: 27px 23px
+      }
+
+      .search-hub .engine-buttons {
+        display: none
+      }
+
+      .search-hub form:focus-within .engine-buttons {
+        display: flex
+      }
+
+      .clock #clock-date {
+        display: none
+      }
+
+      .stat {
+        padding: 16px 13px
+      }
+
+      .stat-value {
+        font-size: 24px
+      }
+
+      .stats {
+        gap: 12px
+      }
+    }
+
+    @media(max-width:1023px) {
+      body {
+        padding: 0;
+        background: var(--bg)
+      }
+
+      aside {
+        left: 0;
+        top: 0;
+        bottom: 0;
+        border-radius: 0;
+        width: 234px
+      }
+
+      .main {
+        margin-left: 0;
+        border: 0;
+        border-radius: 0;
+        min-height: 100vh
+      }
+
+      header {
+        padding: 12px 24px
+      }
+
+      .search-hub {
+        gap: 10px
+      }
+
+      .clock #clock-date {
+        display: none
+      }
+
+      main {
+        padding: 27px 24px
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .projects {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .favorites {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .lower {
+        grid-template-columns: 1.2fr 1fr
+      }
+    }
+
+    @media(max-width:799px) {
+      header {
+        padding: 10px 15px
+      }
+
+      .search-hub {
+        display: flex
+      }
+
+      .search-hub .engine-buttons {
+        display: none
+      }
+
+      .search-hub form:focus-within .engine-buttons {
+        display: flex;
+        position: absolute;
+        top: 48px;
+        left: 0;
+        padding: 5px;
+        background: #1b2320;
+        border: 1px solid #465b33;
+        z-index: 5;
+        border-radius: 10px
+      }
+
+      .search-hub form>.icon {
+        display: none
+      }
+
+      .clock {
+        padding: 5px 8px;
+        gap: 5px
+      }
+
+      .clock time {
+        font-size: 12px
+      }
+
+      #notification-button {
+        display: none
+      }
+
+      main {
+        padding: 25px 18px
+      }
+
+      .heading {
+        align-items: flex-start
+      }
+
+      h1 {
+        font-size: 26px
+      }
+
+      .heading-cta {
+        min-height: 44px
+      }
+
+      .projects {
+        grid-template-columns: 1fr
+      }
+
+      .preview {
+        height: 175px
+      }
+
+      .project-info p {
+        min-height: 0
+      }
+
+      .lower {
+        grid-template-columns: 1fr
+      }
+
+      .starter-grid {
+        grid-template-columns: 1fr
+      }
+
+      .starter-card {
+        min-height: 130px
+      }
+
+      .stat {
+        min-height: 150px
+      }
+
+      .favorites {
+        gap: 10px
+      }
+
+      .favorite>a {
+        min-height: 143px
+      }
+
+      .favorite .edit-link {
+        visibility: visible
+      }
+
+      .stat-value {
+        font-size: 24px
+      }
+
+      .quick-results {
+        font-size: 12px
+      }
+
+      .heading .subtitle {
+        max-width: 440px
+      }
+
+      .stats {
+        gap: 12px
+      }
+    }
+
+    @media(max-width:400px) {
+      .favorites {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .stats {
+        grid-template-columns: 1fr
+      }
+
+      .clock {
+        display: none
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <header class="site-header">
-    <nav class="wrap nav" aria-label="Fő navigáció">
-      <a class="logo" href="#top" aria-label="Csináld Magad Műhely főoldal"><img src="logojo.png"
-          alt="Csináld Magad Műhely logó"></a>
-      <div class="nav-links">
-        <a href="#szolgaltatasok">Szolgáltatások</a><a href="#arak">Árak</a><a href="#muhely">A műhely</a><a
-          href="#gyik">GYIK</a><a href="#kapcsolat">Kapcsolat</a>
-      </div>
-      <div class="nav-actions">
-        <a class="btn btn-small" href="#foglalas">Időpontfoglalás</a>
-      </div>
+  <aside id="sidebar" aria-label="Fő navigáció">
+    <a class="brand" href="#attekintes"><span class="brand-mark" data-icon="grid"></span><span><b>little</b><span
+          class="muted">node</span><span class="accent">.</span></span></a>
+    <div class="nav-label">MUNKATERÜLET</div>
+    <nav id="navigation">
+      <a class="btn active" href="#attekintes" data-view="attekintes"><span data-icon="grid"></span>Áttekintés</a>
+      <!-- FÁJLKEZELŐ: a bekapcsoláshoz a menüpont és az alábbi szakasz megjegyzését is távolítsd el.
+      <a class="btn" href="#fajlok" data-view="fajlok"><span data-icon="folder"></span>Fájlkezelő</a>
+      -->
+      <a class="btn" href="#projektek" data-view="projektek"><span data-icon="code"></span>Webprojektek <span
+          class="count" id="nav-project-count"></span></a>
+      <a class="btn" href="#cisco" data-view="cisco"><span data-icon="terminal"></span>Cisco-generátor</a>
+      <a class="btn" href="#eszkozok" data-view="eszkozok"><span data-icon="settings"></span>Rendszergazdai eszközök</a>
+      <a class="btn" href="#konyvjelzok" data-view="konyvjelzok"><span data-icon="bookmark"></span>Könyvjelzők</a>
     </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="reveal">
-          <div class="eyebrow">Önkiszolgáló autó- és motorszerelő műhely</div>
-          <h1>Te szerelsz.<br><span>Mi adjuk hozzá a műhelyt.</span></h1>
-          <p class="lead">Nincs garázsod, emelőd vagy megfelelő szerszámod? Nálunk mindent megtalálsz. Foglalj pontos
-            napot és időpontot, dolgozz a saját tempódban, és ha elakadsz, kérj segítséget.</p>
-          <div class="hero-actions"><a class="btn" href="#foglalas">Foglalok egy állást →</a><a class="btn ghost"
-              href="#arak">Árak megtekintése</a></div>
-          <div class="stats">
-            <div><b>620 m²</b><span>műhely</span></div>
-            <div><b>2 223 m²</b><span>telephely</span></div>
-            <div><b>0-24</b><span>nyitva</span></div>
+    <div class="aside-bottom">
+      <div class="private-note"><strong class="accent" style="font-size:14px"><span class="dot"></span>A te helyed. A te
+          szabályaid.</strong>
+        <p>Saját otthon a digitális életednek.<br>Egyszerű, gyors és helyi.</p>
+      </div>
+      <a class="btn muted" style="margin-top:15px" href="#beallitasok"><span data-icon="settings"></span>Beállítások</a>
+      <div class="profile row"><span class="avatar" id="avatar">A</span>
+        <div>
+          <div style="font-size:14px" id="profile-name">Alex munkaterülete</div>
+          <div class="muted small">Személyes · Helyi tárolás</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <header>
+      <div class="header-left"><button class="btn mobile-toggle" id="menu-button" aria-label="Menü megnyitása"
+          aria-expanded="false"><span data-icon="grid"></span></button><span id="breadcrumb"
+          class="sr-only">Áttekintés</span>
+        <section class="search-hub" aria-label="Gyorskereső és óra">
+          <form id="multi-search" role="search"><label for="multi-query" class="sr-only">Keresőkifejezés</label><span
+              data-icon="code"></span><input id="multi-query" type="search" required maxlength="500"
+              placeholder="Keresés az interneten… (Alt+1 / 2 / 3)">
+            <div class="engine-buttons" role="group" aria-label="Keresőszolgáltatás"><button class="btn" type="button"
+                data-engine="google" aria-pressed="true">Google</button><button class="btn" type="button"
+                data-engine="youtube" aria-pressed="false">YouTube</button><button class="btn" type="button"
+                data-engine="github" aria-pressed="false">GitHub</button></div><button class="btn primary" type="submit"
+              aria-label="Keresés új lapon"><span data-icon="arrow"></span></button>
+          </form>
+          <div class="clock"><time id="live-clock" aria-label="Pontos helyi idő"></time><span class="small muted"
+              id="clock-date"></span></div>
+        </section>
+      </div><button class="btn" id="notification-button" aria-label="Értesítések"><span
+          data-icon="bell"></span></button>
+    </header>
+    <main>
+      <div class="heading row between wrap">
+        <div>
+          <p class="eyebrow" id="eyebrow">A SZEMÉLYES VEZÉRLŐKÖZPONTOD</p>
+          <h1 id="page-title">Szia Alex, üdv újra a fedélzeten<span class="accent">.</span></h1>
+          <p class="subtitle" id="page-description">Minden lokális projekt és hálózati eszköz egy helyen.</p>
+        </div><a class="btn primary heading-cta" href="#cisco"><span data-icon="terminal"></span>Új
+          Cisco-konfiguráció</a><span id="today" hidden></span>
+      </div>
+      <section class="screen" id="screen-attekintes" aria-label="Áttekintés">
+        <div class="stats">
+          <article class="panel stat">
+            <div class="row between muted">Rendszerállapot <span data-icon="activity"></span></div>
+            <div class="stat-value accent" style="font-size:22px">Üzemkész és<br>független</div>
+            <p class="small muted">100% helyi működés · nincs telemetria</p>
+          </article>
+          <article class="panel stat">
+            <div class="row between muted">Webprojektek <span data-icon="code"></span></div>
+            <div class="stat-value"><span id="stat-projects">0</span> <small>db</small></div>
+            <p class="small muted">Saját projektek, egyetlen katalógusban</p>
+          </article>
+          <article class="panel stat">
+            <div class="row between muted">Könyvjelzők <span data-icon="bookmark"></span></div>
+            <div class="stat-value"><span id="stat-bookmarks">0</span> <small>db</small></div>
+            <p class="small muted">Gyorsindító ikonok a böngésződből</p>
+          </article>
+          <article class="panel stat">
+            <div class="row between muted">Adatvédelem <span data-icon="settings"></span></div>
+            <div class="stat-value" style="font-size:22px">A titkaid<br>nálad maradnak</div>
+            <p class="small muted">Jelszavakat és privát kulcsokat nem mentünk</p>
+          </article>
+        </div>
+        <section class="section">
+          <div class="row between section-title wrap">
+            <div class="row">
+              <h2>Kedvencek és gyorselérés</h2><span class="count bookmark-count"></span>
+            </div><button class="btn muted add-bookmark"><span data-icon="plus"></span>Új könyvjelző</button>
           </div>
+          <div class="favorites" id="home-favorites"></div>
+        </section>
+        <section class="section">
+          <div class="row between section-title wrap">
+            <div class="row">
+              <h2>Kiemelt webprojektek</h2><span class="count">Legfrissebb munkák</span>
+            </div><a class="btn muted" href="#projektek">Összes projekt <span data-icon="arrow"></span></a>
+          </div>
+          <div class="projects" id="home-projects"></div>
+        </section>
+        <div class="lower">
+          <section class="panel promo">
+            <div class="eyebrow">HÁLÓZATI AUTOMATIZÁCIÓ</div>
+            <h2>Cisco IOS konfigurációgenerátor</h2>
+            <p>Készíts szabványos, rendezett Layer 2/3 konfigurációt. Port security, SSHv2, DHCP Snooping és ACL – kézre
+              álló sablonokkal.</p><a href="#cisco" class="btn primary">Konfigurátor indítása <span
+                data-icon="arrow"></span></a>
+          </section>
+          <section class="panel quick-subnet">
+            <div class="eyebrow">GYORS ESZKÖZ</div>
+            <h2>IPv4 alhálózat-kalkulátor</h2>
+            <p>Azonnali hálózati cím, szórási cím és wildcard.</p><label class="sr-only" for="quick-cidr">IPv4-cím CIDR
+              előtaggal</label><input id="quick-cidr" value="192.168.1.42/24" placeholder="192.168.1.42/24"
+              spellcheck="false">
+            <div class="quick-results" id="quick-subnet-results" aria-live="polite"></div><a class="btn accent"
+              href="#eszkozok">Összes rendszergazdai eszköz <span data-icon="arrow"></span></a>
+          </section>
         </div>
-        <div class="hero-visual reveal delay-1" aria-label="Műhely bemutató">
-          <div class="visual-badge">🔧 Saját tempóban. Saját autón.</div>
-          <img src="logojo.png" alt="Csináld Magad Műhely">
+      </section>
+      <section class="screen" id="screen-projektek" hidden aria-label="Webprojektek">
+        <div class="notice" style="margin:0 0 24px">Új projekt? Másold a mappáját a <code>projects/</code> könyvtárba,
+          majd adj egy objektumot a HTML <code>WEB_PROJEKTEK</code> tömbjéhez. A mintakártyák külső bemutatóoldalakat
+          nyitnak meg.</div>
+        <div class="projects" id="all-projects"></div>
+      </section>
+      <section class="screen" id="screen-konyvjelzok" hidden aria-label="Könyvjelzők">
+        <div class="toolbar"><input id="bookmark-search" type="search" aria-label="Könyvjelző keresése"
+            placeholder="Keresés név vagy cím alapján…" style="max-width:340px"><select id="category-filter"
+            aria-label="Szűrés kategória szerint"></select><span class="spacer"></span><button
+            class="btn primary add-bookmark"><span data-icon="plus"></span>Új könyvjelző</button></div>
+        <div class="favorites" id="all-favorites"></div>
+      </section>
+      <section class="screen" id="screen-cisco" hidden aria-label="Cisco IOS konfiguráció">
+        <div class="config-intro">
+          <h2>Válassz egy kiindulópontot</h2>
+          <p>Három alapkonfiguráció, amit a saját hálózatodra szabhatsz. A jelszavakat mindig te adod meg.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="szolgaltatasok">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">Minden egy helyen</div>
-          <h2>A saját szerelőműhelyed - óradíjban.</h2>
-          <p class="muted">Autóhoz, motorhoz és kisebb járművekhez. Te döntöd el, hogy mindent magad csinálsz, vagy
-            kérsz segítséget.</p>
+        <div class="starter-grid" id="starter-templates" aria-label="Beépített Cisco alapsablonok"></div>
+        <div class="panel preset-bar">
+          <div class="row wrap"><span class="small accent">SAJÁT SABLONOK</span><select id="preset-select"
+              aria-label="Mentett konfigurációs sablon">
+              <option value="">Válassz sablont…</option>
+            </select><button class="btn secondary" id="load-preset">Betöltés</button><button class="btn danger"
+              id="delete-preset">Törlés</button><input id="preset-name" aria-label="Új sablon neve" maxlength="60"
+              placeholder="Pl. Alap Switch"><button class="btn primary" id="save-preset">Sablon mentése</button></div>
+          <p class="muted small" style="margin-top:10px">A sablonok nem tartalmaznak jelszót vagy megosztott kulcsot.
+            Betöltéskor ezeket újra meg kell adnod.</p>
         </div>
-        <div class="grid">
-          <article class="card reveal">
-            <div class="icon">⬆️</div>
-            <h3>Emelős szerelőállás</h3>
-            <p class="muted">Kétoszlopos emelő, munkapad, világítás, sűrített levegő és alap kéziszerszámok.</p>
-          </article>
-          <article class="card reveal delay-1">
-            <div class="icon">🛠️</div>
-            <h3>Profi szerszámpark</h3>
-            <p class="muted">Dugókulcsok, Torx, nyomatékkulcs, lehúzók és bérelhető speciális célszerszámok.</p>
-          </article>
-          <article class="card reveal delay-2">
-            <div class="icon">👨‍🔧</div>
-            <h3>Szerelői segítség</h3>
-            <p class="muted">Elakadtál? Kérj tapasztalt autószerelőt akár csak a munka egy részéhez.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="arak" class="dark2 pricing">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">Átlátható árak</div>
-          <h2>Csak azért fizetsz, amit használsz.</h2>
-        </div>
-        <div class="grid">
-          <article class="card reveal"><span class="tag">MOTOR / KÖNNYŰ MUNKA</span>
-            <h3>Sima szerelőállás</h3>
-            <div class="price">3 990 Ft <small>/ óra</small></div>
-            <ul>
-              <li>munkapad és világítás</li>
-              <li>alap kéziszerszámok</li>
-              <li>sűrített levegő</li>
-              <li>motorbak használata</li>
-            </ul>
-          </article>
-          <article class="card featured reveal delay-1"><span class="tag">LEGNÉPSZERŰBB</span>
-            <h3>Emelős szerelőállás</h3>
-            <div class="price">5 990 Ft <small>/ óra</small></div>
-            <ul>
-              <li>kétoszlopos emelő</li>
-              <li>komplett alap szerszámkészlet</li>
-              <li>olajleeresztő edény</li>
-              <li>munkapad + sűrített levegő</li>
-            </ul>
-          </article>
-          <article class="card reveal delay-2"><span class="tag">SEGÍTSÉGGEL</span>
-            <h3>Szereld velem</h3>
-            <div class="price">14 990 Ft <small>/ óra</small></div>
-            <ul>
-              <li>emelős állás</li>
-              <li>teljes alap szerszámpark</li>
-              <li>autószerelő szakember</li>
-              <li>közösen végzett munka</li>
-            </ul>
-          </article>
-        </div>
-        <div class="grid pricing-secondary">
-          <article class="card reveal">
-            <h3>Diagnosztika</h3>
-            <div class="price">3 490 Ft <small>/ alkalom</small></div>
-            <p class="muted">OBD hibakód-kiolvasás és törlés, élőadatok megtekintése.</p>
-          </article>
-          <article class="card reveal delay-1">
-            <h3>Speciális szerszámcsomag</h3>
-            <div class="price">1 990 Ft <small>/ óra</small></div>
-            <p class="muted">Lehúzók, rugóösszehúzó, fékdugattyú-visszanyomó és egyéb célszerszámok.</p>
-          </article>
-          <article class="card reveal delay-2">
-            <h3>Garage Day napijegy</h3>
-            <div class="price">24 990 Ft <small>/ 6 óra</small></div>
-            <p class="muted">Emelős állás 6 órára, alap szerszámokkal. Hosszabb projektekhez.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="steps">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">Egyszerű folyamat</div>
-          <h2>Így működik</h2>
-          <p class="muted">Néhány egyszerű lépés, és kezdődhet a munka.</p>
-        </div>
-        <div class="steps-grid">
-          <article class="step-card reveal">
-            <div class="step-number">01</div>
-            <div>
-              <h3>Válassz</h3>
-              <p class="muted">Döntsd el, milyen állásra és eszközökre van szükséged.</p>
+        <div class="generator">
+          <section class="panel config-form">
+            <div class="tabs" role="tablist" aria-label="Konfigurációs csoportok" id="config-tabs"></div>
+            <form id="config-form" autocomplete="off">
+              <div id="config-fields"></div>
+            </form>
+            <div class="notice warning">A generátor segédeszköz, nem univerzális sablon. Az IOS-verziótól és
+              eszköztípustól függő parancsokat laborban ellenőrizd. Mentés és konzolos hozzáférés nélkül ne alkalmazz
+              hozzáférés-korlátozást.</div>
+          </section>
+          <section class="panel">
+            <div class="code-header row between"><span class="small" id="config-filename">R1-Otthon.txt</span>
+              <div class="row"><button class="btn secondary" id="copy-config"><span
+                    data-icon="copy"></span>Másolás</button><button class="btn secondary" id="download-config"><span
+                    data-icon="download"></span>Letöltés</button></div>
             </div>
-          </article>
-          <article class="step-card reveal delay-1">
-            <div class="step-number">02</div>
-            <div>
-              <h3>Foglalj</h3>
-              <p class="muted">Válassz pontos dátumot, kezdési időt és időtartamot.</p>
+            <pre id="config-output" aria-label="Generált IOS-parancsok"></pre>
+            <div id="config-errors" class="errors" role="status"></div>
+          </section>
+        </div>
+      </section>
+      <section class="screen" id="screen-eszkozok" hidden aria-label="Rendszergazdai eszközök">
+        <div class="tool-grid">
+          <section class="panel tool-card">
+            <div class="eyebrow">HÁLÓZATI TERVEZÉS</div>
+            <h2>IPv4 alhálózat-kalkulátor</h2>
+            <p>Hálózati cím, címtartomány és Cisco wildcard – azonnal.</p>
+            <div class="fields-grid"><label class="field">IPv4-cím<input id="calc-ip" value="192.168.1.42"
+                  placeholder="192.168.1.42" spellcheck="false"></label><label class="field">CIDR vagy alhálózati
+                maszk<input id="calc-mask" value="/24" placeholder="/24 vagy 255.255.255.0" spellcheck="false"></label>
             </div>
-          </article>
-          <article class="step-card reveal delay-2">
-            <div class="step-number">03</div>
-            <div>
-              <h3>Érkezz</h3>
-              <p class="muted">A választott időpontra érkezve az előkészített állás vár.</p>
-            </div>
-          </article>
-          <article class="step-card reveal">
-            <div class="step-number">04</div>
-            <div>
-              <h3>Szerelj</h3>
-              <p class="muted">Dolgozz a saját tempódban, és kérj segítséget, ha kell.</p>
-            </div>
-          </article>
+            <div id="subnet-results" aria-live="polite"></div>
+            <p class="muted small" style="margin-top:12px">A /31 pont–pont hálózatot (RFC 3021), a /32 egyetlen
+              hosztcímet jelent.</p>
+          </section>
+          <section class="panel tool-card">
+            <div class="eyebrow">BIZTONSÁGOS VÉLETLEN</div>
+            <h2>Jelszó- és PSK-generátor</h2>
+            <p>Web Crypto-alapú generálás. Minden kiválasztott karaktercsoportból legalább egy karakter.</p><label
+              class="field">Hossz (8–256 karakter)<input type="number" id="password-length" min="8" max="256"
+                value="24"></label>
+            <div class="fields-grid"><label class="toggle"><input type="checkbox" id="pw-upper" checked>Nagybetűk
+                (A–Z)</label><label class="toggle"><input type="checkbox" id="pw-lower" checked>Kisbetűk
+                (a–z)</label><label class="toggle"><input type="checkbox" id="pw-number" checked>Számok
+                (0–9)</label><label class="toggle"><input type="checkbox" id="pw-symbol" checked>Speciális
+                karakterek</label></div>
+            <div class="row wrap" style="margin-top:18px"><button class="btn primary" id="generate-password">Új
+                jelszó</button><button class="btn secondary" id="generate-psk">64 karakteres hex PSK</button></div>
+            <div class="password-output" id="password-result" aria-live="polite">Kattints a generáláshoz.</div><button
+              class="btn secondary" id="copy-password">Másolás</button>
+            <p class="muted small" style="margin:12px 0 0">A generált értéket nem mentjük el. Eszközöd PSK-formátumát és
+              hosszkorlátját külön ellenőrizd.</p>
+          </section>
+          <section class="panel tool-card tool-wide">
+            <div class="row between wrap">
+              <div>
+                <div class="eyebrow">GYORS JEGYZETEK</div>
+                <h2>Rendszergazdai jegyzetfüzet</h2>
+              </div><button class="btn secondary" id="download-notes"><span data-icon="download"></span>Jegyzet
+                letöltése</button>
+            </div><label for="admin-notes" class="muted" style="display:block;font-size:14px;margin:14px 0">IP-listák,
+              emlékeztetők, gyakori show parancsok. Jelszót ne tárolj itt.</label><textarea id="admin-notes"
+              maxlength="100000" placeholder="show ip interface brief&#10;show vlan brief&#10;show logging"></textarea>
+            <div id="notes-status" class="note-status" role="status">Automatikus helyi mentés.</div>
+          </section>
         </div>
-      </div>
-    </section>
+      </section>
+      <!-- FÁJLKEZELŐ FELÜLET – későbbi backendhez. A JS-logika is külön megjegyzésben található.
+      <section class="screen" id="screen-fajlok" hidden aria-label="Fájlkezelő">
+        <div class="panel" style="padding:24px" id="file-drop">
+          <div class="row between wrap"><h2>Saját fájlok</h2><div class="row">
+            <button class="btn secondary" id="new-folder">Új mappa</button>
+            <label class="btn primary">Fájl feltöltése<input type="file" id="file-input" multiple hidden></label>
+          </div></div>
+          <p class="muted" style="margin:20px 0">Húzd ide a fájlokat. A bemutató csak a munkamenetben tárolja őket.</p>
+          <div id="file-list"></div>
+        </div>
+      </section>
+      -->
+      <section class="screen" id="screen-beallitasok" hidden aria-label="Beállítások">
+        <div class="panel settings-panel">
+          <h2>A te munkaterületed</h2>
+          <form id="settings-form"><label class="field">Megjelenített név<input id="display-name" required
+                maxlength="40" placeholder="Hogyan szólíthatunk?" autocomplete="given-name"></label><button
+              class="btn primary" type="submit"><span data-icon="check"></span>Beállítás mentése</button></form>
+          <div class="notice">A könyvjelzők és a neved kizárólag a böngésző helyi tárolójában maradnak. Nincs
+            felhasználói fiók, szerveroldali mentés vagy valós rendszerfigyelés. A jelszavakat a generátor nem menti el.
+          </div>
+          <h2 style="margin:28px 0 12px">Biztonsági mentés</h2>
+          <div class="row wrap"><button class="btn secondary" id="export-bookmarks"><span
+                data-icon="download"></span>Könyvjelzők exportálása</button><label class="btn secondary"
+              for="import-bookmarks"><span data-icon="upload"></span>Importálás JSON-fájlból</label><input
+              id="import-bookmarks" type="file" accept=".json,application/json" hidden></div>
+          <p class="muted" style="font-size:14px;margin-top:14px">Az importált lista felülírja a jelenlegi
+            könyvjelzőket. Először készíts exportot.</p>
+        </div>
+      </section>
+      <footer class="row between wrap"><span>Kis gép. Nagy lehetőségek.</span><span><span class="dot"></span>Helyi
+          működés <span style="margin:0 8px">·</span>Jó itthon lenni.</span></footer>
+    </main>
+  </div>
+  <dialog id="bookmark-dialog" aria-labelledby="dialog-title">
+    <div class="row between">
+      <h2 id="dialog-title">Új könyvjelző</h2><button class="btn" id="close-dialog" aria-label="Ablak bezárása"><span
+          data-icon="close"></span></button>
+    </div>
+    <form id="bookmark-form"><label class="field">Név<input name="name" required maxlength="60"
+          placeholder="Egy oldal, amit érdemes megőrizni"></label><label class="field">Webcím<input name="url" required
+          type="url" placeholder="https://pelda.hu"></label><label class="field">Kategória<input name="category"
+          required maxlength="40" placeholder="Például: Fejlesztés" list="category-options"></label><datalist
+        id="category-options"></datalist><label class="field">Egyedi ikon (1–2 karakter)<input name="symbol"
+          maxlength="2" placeholder="Például: G"></label>
+      <div class="row between"><button type="button" class="btn danger" id="delete-bookmark" hidden>Törlés</button><span
+          class="spacer"></span><button type="submit" class="btn primary">Mentés <span
+            data-icon="check"></span></button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <script>
+    // ================================================================
+    // WEBPROJEKTEK – új helyi projekthez csak egy objektumot adj hozzá:
+    // { cim: "Új alkalmazás", leiras: "Rövid leírás.", url: "./projects/uj-alkalmazas/", cimke: "HTML / CSS / JS", tema: "network", hozzaadva: "2026-03-01", minta: false },
+    // A mappanév pontosan egyezzen a lemezen találhatóval. Legyen benne index.html!
+    // tema: "portfolio", "weather" vagy "network". Külső függőség nem szükséges.
+    // ================================================================
+    const WEB_PROJEKTEK = [
+      { cim: "Csináld magad műhely", leiras: "Képzeletbeli autószerelőműhely weboldala, Githubról forkolva", url: "https://csinald-magad-muhely.github.io/", cimke: "HTML / CSS / JS", tema: "mechanic", minta: false, hozzaadva: "2026-09-01" },
+      { cim: "5 Csillagos szálloda", leiras: "Képzeletbeli szálloda weboldala", url: "./projektek/Smart_Hotel_Projekt_KT_TP_TL/fooldal.html", cimke: "Webalkalmazás", tema: "weather", minta: false, hozzaadva: "2026-06-01" },
+      { cim: "InnovaSchool", leiras: "Új innovációs iskola weboldala", url: "./projektek/WEB/fooldal.html", cimke: "JavaScript", tema: "network", minta: false, hozzaadva: "2026-01-01" },
+      { cim: "Filmkritikus", leiras: "Filmkritikus weboldala", url: "./projektek/KT_TL-VI_projekt/szabadido.html", cimke: "HTML / CSS / JS", tema: "projekt", minta: false, hozzaadva: "2025-09-01" },
+      { cim: "Környezetvédelem", leiras: "Környezetvédelmi weboldal", url: "./projektek/4.projekt_KT-TL/index.html", cimke: "Webalkalmazás", tema: "weather", minta: false, hozzaadva: "2025-06-01" },
+      { cim: "Processzorok", leiras: "Bemutató a processzorokról", url: "./projektek/dhsaodhasd/index.html", cimke: "JavaScript", tema: "network", minta: false, hozzaadva: "2024-06-01" },
+      { cim: "Fényképész portfólió", leiras: "Hobbi fényképész portfólió", url: "./projektek/1.verzió", cimke: "Webalkalmazás", tema: "weather", minta: false, hozzaadva: "2024-01-01" },
+    ];
 
-    <section id="muhely" class="dark2">
-      <div class="wrap property">
-        <div class="reveal">
-          <div class="eyebrow">A telephely</div>
-          <h2>620 m², amit műhellyé alakítottunk.</h2>
-          <p class="muted">Mátraderecske északi részén, ipari környezetben működünk. Az ingatlan két iparcsarnokból áll,
-            melyet 4 szerelőállásra bontottunk, háromfázisú ipari árammal, víz- és szennyvíz-közművel.</p>
-          <div class="property-data">
-            <div><b>620 m²</b><span class="muted">épület</span></div>
-            <div><b>2 223 m²</b><span class="muted">telek</span></div>
-            <div><b>3 fázisú</b><span class="muted">ipari áram</span></div>
-          </div>
-        </div>
-        <div class="property-box reveal delay-1">
-          <h3>Nyitvatartás</h3>
-          <p>Minden nap <b class="float-right">0-24</b></p>
-          <p class="muted">Éjjel-nappal, a hét minden napján.</p>
-          <hr>
-          <p class="muted">📍 Mátraderecske, Heves megye</p>
-          <p class="muted">🚗 Saját udvari parkolás</p>
-          <p class="muted">⚡ Ipari elektromos hálózat</p>
-        </div>
-      </div>
-    </section>
+    // A további kód módosítása normál használathoz nem szükséges.
+    "use strict";
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const paths = { grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z', folder: 'M3 7V5h6l2 2h10v13H3z', code: 'm8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 22', terminal: 'm5 6 6 6-6 6m8 0h6', bookmark: 'M6 3h12v18l-6-4-6 4z', settings: 'm9 3-1 3-3 1-2 4 2 2v4l4 3 3-1 3 1 4-3v-4l2-2-2-4-3-1-1-3z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0', arrow: 'M5 12h14m-5-5 5 5-5 5', plus: 'M12 5v14M5 12h14', bell: 'M6 9a6 6 0 0 1 12 0v6l2 3H4l2-3z M10 21h4', close: 'm6 6 12 12M6 18 18 6', download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5', upload: 'M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5', edit: 'm15 4 5 5M4 20l5-1L21 7l-4-4L5 15z', disk: 'M4 3h16v18H4z M4 14h16M8 18h1m3 0h1', activity: 'M2 12h5l3-8 4 16 3-8h5', check: 'm5 12 4 4L19 6', external: 'M14 3h7v7m0-7L10 14M10 3H3v18h18v-7', copy: 'M9 9h12v12H9z M5 15H3V3h12v2' };
+    const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.code}"/></svg>`;
+    function icons() { $$('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); el.removeAttribute('data-icon'); }); }
+    let toastTimer;
+    function notify(message) { $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').hidden = true, 4500); }
+    function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
+    function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { notify('A böngésző nem engedélyezi a mentést. Az adatok csak a lap bezárásáig maradnak meg.'); return false; } }
+    function download(name, content, type = 'text/plain;charset=utf-8') { const url = URL.createObjectURL(new Blob([content], { type })); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000); }
+    function safeURL(value, local = false) { try { const url = new URL(value, location.href); return ['http:', 'https:'].includes(url.protocol) || (local && url.protocol === 'file:') ? url.href : null; } catch { return null; } }
+    const defaults = [
+      { id: 1, name: 'GitHub', url: 'https://github.com', category: 'Fejlesztés', symbol: '◉', color: '#e6e8ed' },
+      { id: 2, name: 'YouTube', url: 'https://youtube.com', category: 'Szórakozás', symbol: '▶', color: '#ff6971' },
+      { id: 3, name: 'ChatGPT', url: 'https://chatgpt.com', category: 'Eszközök', symbol: '✳', color: '#86d9bb' },
+      { id: 4, name: 'Notion', url: 'https://notion.so', category: 'Tervezés', symbol: 'N', color: '#ececec' },
+      { id: 5, name: 'Figma', url: 'https://figma.com', category: 'Tervezés', symbol: 'F', color: '#c9a7ff' },
+      { id: 6, name: 'Cloudflare', url: 'https://cloudflare.com', category: 'Eszközök', symbol: '☁', color: '#f5ac6c' }
+    ];
+    function validBookmarks(list) { return Array.isArray(list) && list.length <= 500 && list.every(b => b && typeof b.name === 'string' && b.name.trim() && b.name.length <= 60 && typeof b.url === 'string' && safeURL(b.url) && typeof b.category === 'string' && b.category.length <= 40); }
+    let bookmarks = read('ln-hu-bookmarks', defaults); if (!validBookmarks(bookmarks)) bookmarks = defaults;
+    let displayName = read('ln-hu-name', 'Alex'); if (typeof displayName !== 'string') displayName = 'Alex';
+    let editing = null, previousFocus = null;
+    const pageInfo = { attekintes: ['Áttekintés', '', 'Minden, amire szükséged van. Pont ott, ahol hagytad.'], projektek: ['Webprojektek', 'Projektjeid', 'Kísérletek, mellékprojektek és dolgok, amelyeket te alkottál.'], konyvjelzok: ['Könyvjelzők', 'A saját interneted', 'Kedvenc oldalaid, egyetlen átlátható helyen.'], cisco: ['Cisco-generátor', 'Biztonságos hálózat. Kevesebb munka.', 'Cisco IOS-parancsok élőben, rendszergazdáknak tervezve.'], beallitasok: ['Beállítások', 'Legyen igazán a tiéd', 'Személyes beállítások és helyi biztonsági mentések.'] };
+    function navigate() {
+      let key = location.hash.slice(1) || 'attekintes'; if (!pageInfo[key]) key = 'attekintes';
+      $$('.screen').forEach(el => el.hidden = el.id !== `screen-${key}`);
+      $$('nav [data-view]').forEach(el => { el.classList.toggle('active', el.dataset.view === key); if (el.dataset.view === key) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
+      $('#breadcrumb').textContent = pageInfo[key][0];
+      document.body.dataset.view = key;
+      const title = key === 'attekintes' ? `Szia ${displayName}, üdv újra a fedélzeten` : pageInfo[key][1];
+      $('#page-title').innerHTML = `${esc(title)}<span class="accent">.</span>`;
+      $('#page-description').textContent = key === 'attekintes' ? 'Minden lokális projekt és hálózati eszköz egyetlen, saját felületen.' : pageInfo[key][2]; $('#eyebrow').textContent = key === 'attekintes' ? 'A SZEMÉLYES VEZÉRLŐKÖZPONTOD' : 'A TE MUNKATERÜLETED, RENDSZEREZVE';
+      $('#sidebar').classList.remove('open'); $('#menu-button').setAttribute('aria-expanded', 'false');
+    }
+    function renderBookmarks() {
+      const selected = $('#category-filter').value || '';
+      const categories = [...new Set(bookmarks.map(b => b.category))];
+      $('#category-filter').innerHTML = '<option value="">Összes kategória</option>' + categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (categories.includes(selected)) $('#category-filter').value = selected;
+      $('#category-options').innerHTML = categories.map(c => `<option value="${esc(c)}"></option>`).join('');
+      const query = $('#bookmark-search').value.toLocaleLowerCase('hu');
+      const filtered = bookmarks.filter(b => (!$('#category-filter').value || b.category === $('#category-filter').value) && `${b.name} ${b.url}`.toLocaleLowerCase('hu').includes(query));
+      const card = b => `<article class="panel favorite"><a href="${esc(safeURL(b.url) || '#')}" target="_blank" rel="noopener noreferrer"><span class="symbol" style="color:${/^#[\da-f]{6}$/i.test(b.color) ? b.color : '#d3eda8'}">${esc(b.symbol || b.name[0])}</span><span class="favorite-name">${esc(b.name)}</span><span class="muted small" style="margin-top:4px">${esc(b.category)}</span></a><button class="btn edit-link" data-edit="${esc(b.id)}" aria-label="${esc(b.name)} szerkesztése">${icon('edit')}</button></article>`;
+      $('#home-favorites').innerHTML = bookmarks.slice(0, 6).map(card).join('') || '<p class="empty">Még nincs könyvjelző. Adj hozzá egyet!</p>';
+      $('#all-favorites').innerHTML = filtered.map(card).join('') || '<p class="empty">Nincs a keresésnek megfelelő könyvjelző.</p>';
+      $$('.bookmark-count').forEach(el => el.textContent = bookmarks.length); $('#stat-bookmarks').textContent = bookmarks.length;
+    }
+    function projectTimestamp(project) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(project.hozzaadva || '')) return 0;
+      const value = Date.parse(project.hozzaadva + 'T12:00:00Z');
+      return Number.isFinite(value) && new Date(value).toISOString().slice(0, 10) === project.hozzaadva ? value : 0;
+    }
+    function sortedProjects(projects) { return [...projects].sort((a, b) => projectTimestamp(b) - projectTimestamp(a)); }
+    function projectCard(p) {
+      const preview = p.tema === 'weather' ? '<div class="hotel-preview"><div class="stars" aria-hidden="true">★★★★★</div><p>SMART HOTEL</p></div>' : p.tema === 'network' ? '<div class="terminal-box"><strong class="accent">class InnovationLab {</strong><p>&nbsp; constructor() { this.active = true; }</p><p class="accent">}</p></div>' : '<div class="terminal-box"><strong class="accent">~/cisco-lab $ show ip int brief</strong><p>GigabitEthernet0/0 &nbsp; 192.168.1.1</p><p>up &nbsp; up</p><p class="accent">✓ Status: Line protocol is up</p></div>';
+      const href = safeURL(p.url, true), timestamp = projectTimestamp(p);
+      const date = timestamp ? new Date(timestamp).toLocaleDateString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric' }) : 'Nincs megadott dátum';
+      return `<article class="panel project"><div class="preview ${p.tema === 'weather' ? 'weather' : p.tema === 'network' ? 'network' : ''}">${preview}<span class="badge">${p.minta ? 'Mintaoldal' : 'Saját projekt'}</span></div><div class="project-info"><h3>${esc(p.cim)}</h3><p>${esc(p.leiras)}</p><div class="project-date">${icon('activity')}${timestamp ? `<time datetime="${esc(p.hozzaadva)}">Hozzáadva: ${esc(date)}</time>` : esc(date)}</div><div class="row between"><span class="tag">${esc(p.cimke || 'Webprojekt')}</span>${href ? `<a class="btn accent" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.cim)} megnyitása új lapon">Megnyitás ${icon('external')}</a>` : '<span class="muted small">Érvénytelen webcím</span>'}</div></div></article>`;
+    }
+    function renderProjects() {
+      const projects = sortedProjects(WEB_PROJEKTEK);
+      $('#all-projects').innerHTML = projects.map(projectCard).join('') || '<p class="empty">Még nincs projekt a WEB_PROJEKTEK tömbben.</p>';
+      $('#home-projects').innerHTML = projects.slice(0, 3).map(projectCard).join('') || '<p class="empty">Adj hozzá egy projektet a WEB_PROJEKTEK tömbhöz.</p>';
+      $$('.project-count').forEach(el => el.textContent = WEB_PROJEKTEK.length); $('#nav-project-count').textContent = WEB_PROJEKTEK.length; $('#stat-projects').textContent = WEB_PROJEKTEK.length;
+    }
+    function openBookmark(id = null) {
+      editing = id; previousFocus = document.activeElement; const b = bookmarks.find(x => String(x.id) === String(id)); $('#bookmark-form').reset();
+      ['name', 'url', 'category', 'symbol'].forEach(k => $('#bookmark-form').elements[k].value = b?.[k] || '');
+      $('#dialog-title').textContent = b ? 'Könyvjelző szerkesztése' : 'Új könyvjelző'; $('#delete-bookmark').hidden = !b; $('#bookmark-dialog').showModal(); $('#bookmark-form').elements.name.focus();
+    }
+    function closeBookmark() { $('#bookmark-dialog').close(); previousFocus?.focus(); }
+    document.addEventListener('click', e => { const edit = e.target.closest('[data-edit]'); if (edit) openBookmark(edit.dataset.edit); });
+    $$('.add-bookmark').forEach(b => b.addEventListener('click', () => openBookmark()));
+    $('#close-dialog').onclick = closeBookmark;
+    $('#bookmark-dialog').addEventListener('close', () => previousFocus?.focus());
+    $('#bookmark-dialog').addEventListener('click', e => { if (e.target === $('#bookmark-dialog')) { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeBookmark(); } });
+    $('#bookmark-form').onsubmit = e => {
+      e.preventDefault(); const data = new FormData(e.target), url = safeURL(String(data.get('url')));
+      if (!url) { notify('Csak érvényes HTTP- vagy HTTPS-webcím használható.'); return; }
+      const b = { id: editing || Date.now(), name: String(data.get('name')).trim(), url, category: String(data.get('category')).trim(), symbol: String(data.get('symbol')).trim() || String(data.get('name'))[0], color: '#d3eda8' };
+      if (!b.name || !b.category) { notify('A név és a kategória nem lehet üres.'); return; }
+      bookmarks = editing ? bookmarks.map(x => String(x.id) === String(editing) ? b : x) : [...bookmarks, b];
+      const saved = save('ln-hu-bookmarks', bookmarks); renderBookmarks(); closeBookmark(); if (saved) notify('Könyvjelző mentve ebben a böngészőben.');
+    };
+    $('#delete-bookmark').onclick = () => { if (!confirm('Biztosan törlöd ezt a könyvjelzőt?')) return; bookmarks = bookmarks.filter(b => String(b.id) !== String(editing)); save('ln-hu-bookmarks', bookmarks); renderBookmarks(); closeBookmark(); };
+    $('#bookmark-search').oninput = renderBookmarks; $('#category-filter').onchange = renderBookmarks;
+    $('#settings-form').onsubmit = e => { e.preventDefault(); const value = $('#display-name').value.trim(); if (!value) { notify('Adj meg egy nevet.'); return; } displayName = value; const saved = save('ln-hu-name', value); renderProfile(); navigate(); if (saved) notify('Beállítás mentve.'); };
+    function renderProfile() { $('#profile-name').textContent = `${displayName} munkaterülete`; $('#avatar').textContent = displayName[0]?.toUpperCase() || 'A'; $('#display-name').value = displayName; }
+    $('#export-bookmarks').onclick = () => download('little-node-konyvjelzok.json', JSON.stringify(bookmarks, null, 2), 'application/json');
+    $('#import-bookmarks').onchange = async e => { try { const file = e.target.files[0]; if (!file) return; if (file.size > 1000000) throw Error(); const list = JSON.parse(await file.text()); if (!validBookmarks(list)) throw Error(); if (!confirm('Lecseréled a jelenlegi könyvjelzőket az importált listára?')) return; bookmarks = list.map((b, i) => ({ ...b, id: Date.now() + i, symbol: String(b.symbol || b.name[0]).slice(0, 2) })); const saved = save('ln-hu-bookmarks', bookmarks); renderBookmarks(); if (saved) notify('Könyvjelzők importálva.'); } catch { notify('Hibás vagy túl nagy JSON-fájl. Legfeljebb 500 érvényes könyvjelző importálható.'); } finally { e.target.value = ''; } };
 
+    // CISCO IOS GENERÁTOR. Jelszavakat nem tárolunk a localStorage-ban.
+    const c = { hostname: 'R1-Otthon', banner: 'Kizarolag engedelyezett hozzaferes!', secret: '', consolePass: '', vtyPass: '', iface: 'GigabitEthernet0/0', ip: '192.168.1.1', mask: '255.255.255.0', vlan: '10', vlanName: 'BELSO', trunk: 'GigabitEthernet0/1', route: '0.0.0.0', routeMask: '0.0.0.0', gateway: '192.168.1.254', domain: 'otthon.local', username: 'admin', sshPass: '', rsa: '2048', ssh: true, encryption: true, minLength: true, min: '12', brute: true, block: '120', attempts: '3', within: '60', timeout: '5', noHttp: true, noHttps: true, noCdp: false, port: 'GigabitEthernet0/2', portSecurity: false, sticky: true, maxMac: '2', violation: 'restrict', bpdu: false, rootGuard: false, dhcp: false, dhcpVlans: '10', trusted: 'GigabitEthernet0/1', portNoCdp: false, acl: false, aclType: 'standard', adminNet: '192.168.1.0', wildcard: '0.0.0.255' };
+    const groups = {
+      alap: { label: 'Alapok', fields: [['hostname', 'Eszköznév'], ['banner', 'Bejelentkezési üzenet (MOTD)'], ['secret', 'Privilegizált mód titkos jelszava', 'password'], ['consolePass', 'Konzoljelszó (nem SSH-hitelesítés)', 'password'], ['vtyPass', 'VTY-jelszó (csak SSH nélkül)', 'password']] },
+      halozat: { label: 'Hálózat', fields: [['iface', 'Routolt interfész'], ['ip', 'Interfész IP-címe'], ['mask', 'Alhálózati maszk'], ['vlan', 'VLAN azonosító', 'number', 1, 4094], ['vlanName', 'VLAN neve'], ['trunk', 'Trönk interfész'], ['route', 'Statikus útvonal célhálózata'], ['routeMask', 'Útvonal maszkja'], ['gateway', 'Következő ugrás IP-címe']] },
+      hozzaferes: { label: 'Hozzáférés', fields: [['ssh', 'SSH v2 és kizárólag SSH a VTY-vonalakon', 'toggle', 'Helyi felhasználó, RSA-kulcs, login local és transport input ssh.'], ['domain', 'Tartománynév'], ['username', 'SSH-felhasználó'], ['sshPass', 'SSH-felhasználó titkos jelszava', 'password'], ['rsa', 'RSA-kulcsméret', 'select', ['2048', '3072', '4096']], ['encryption', 'Jelszavak obfuszkálása', 'toggle', 'service password-encryption – a type 7 visszafejthető, nem erős titkosítás.'], ['minLength', 'Minimális jelszóhossz előírása', 'toggle'], ['min', 'Minimum karakterek száma', 'number', 8, 64], ['brute', 'Bejelentkezési próbálkozások korlátozása', 'toggle'], ['block', 'Tiltás időtartama (másodperc)', 'number', 1, 65535], ['attempts', 'Sikertelen próbálkozások száma', 'number', 1, 65535], ['within', 'Vizsgált időablak (másodperc)', 'number', 1, 65535], ['timeout', 'Konzol/VTY inaktivitási idő (perc)', 'number', 1, 120]] },
+      kapcsolo: { label: 'Kapcsolóvédelem', fields: [['port', 'Védendő hozzáférési port'], ['portSecurity', 'Portbiztonság bekapcsolása', 'toggle', 'Hozzáférési portként állítja be. Ne használd uplinken vagy trönkön.'], ['sticky', 'Sticky MAC-tanulás', 'toggle', 'Csak bekapcsolt portbiztonság esetén kerül a kimenetbe.'], ['maxMac', 'Engedélyezett MAC-címek száma', 'number', 1, 128], ['violation', 'Szabálysértés kezelése', 'select', ['restrict', 'shutdown', 'protect']], ['bpdu', 'PortFast és BPDU Guard', 'toggle', 'Csak végponti porton! Kapcsolóhoz vezető linken kiesést okozhat.'], ['rootGuard', 'Root Guard', 'toggle', 'A BPDU Guard alternatívája: nem megbízható kapcsoló felé.'], ['dhcp', 'DHCP Snooping', 'toggle', 'Csak a valódi DHCP-kiszolgáló felé vezető uplinket jelöld megbízhatónak.'], ['dhcpVlans', 'DHCP Snooping VLAN-lista'], ['trusted', 'Megbízható DHCP uplink'], ['portNoCdp', 'CDP letiltása ezen a porton', 'toggle']] },
+      vedelem: { label: 'Szolgáltatások és ACL', fields: [['noHttp', 'HTTP-kiszolgáló letiltása', 'toggle'], ['noHttps', 'HTTPS-kezelőfelület letiltása', 'toggle', 'Csak akkor engedélyezd, ha nincs szükség webes eszközkezelésre.'], ['noCdp', 'CDP letiltása globálisan', 'toggle', 'A szomszédfelderítést, IP-telefonokat és üzemeltetési folyamatokat érintheti.'], ['acl', 'VTY-hozzáférés korlátozása adminhálózatra', 'toggle', 'Az implicit tiltás minden más forrást kizár. Előbb ellenőrizd a saját címed!'], ['aclType', 'Kezelési ACL típusa', 'select', ['standard', 'extended']], ['adminNet', 'Adminisztrátori hálózat címe'], ['wildcard', 'Adminisztrátori wildcard maszk']] }
+    };
+    Object.assign(c, {
+      deviceType: 'mixed', aaa: false, aaaType: 'local', aaaIP: '192.168.1.10', aaaKey: '', privilege: '15', vtyEnd: '15',
+      sourceRoute: true, proxyArp: true, redirects: true, timestamps: true,
+      dai: false, dhcpTrust: true, daiTrust: true, untrusted: true, globalBpdu: false, storm: false, stormLevel: '1.00',
+      nativeProtect: false, nativeVlan: '999', ospf: false, ospfProcess: '1', routerId: '1.1.1.1',
+      ospfNetworks: '192.168.1.0 0.0.0.255 0', ospfPassive: true, ospfActive: 'GigabitEthernet0/0',
+      extraRoutes: '', defaultRoute: false, defaultGateway: '192.168.1.254',
+      dhcpServer: false, pool: 'BELSO', poolNet: '192.168.10.0', poolMask: '255.255.255.0',
+      poolGateway: '192.168.10.1', dns: '1.1.1.1 9.9.9.9', excludedStart: '192.168.10.1', excludedEnd: '192.168.10.20',
+      nat: false, natInside: 'GigabitEthernet0/0', natOutside: 'GigabitEthernet0/3',
+      natNet: '192.168.1.0', natMask: '255.255.255.0', ntp: false, ntpIP: '192.168.1.10',
+      syslog: false, syslogIP: '192.168.1.10', trap: '6', snmp: false, snmpGroup: 'FELUGYELET',
+      snmpUser: 'monitor', snmpAuth: '', snmpPriv: '', lldp: false
+    });
+    groups.alap.label = 'Alapok és biztonság';
+    groups.alap.fields.unshift(['deviceType', 'Konfiguráció célja', 'select', ['mixed', 'switch', 'router']]);
+    groups.alap.fields.push(['sourceRoute', 'IP source routing tiltása', 'toggle'], ['proxyArp', 'Proxy ARP tiltása a routolt interfészen', 'toggle'], ['redirects', 'ICMP redirect tiltása a routolt interfészen', 'toggle'], ['timestamps', 'Napló-időbélyeg milliszekundummal', 'toggle']);
+    groups.halozat.label = 'Interfészek és VLAN';
+    groups.halozat.fields = groups.halozat.fields.filter(f => !['route', 'routeMask', 'gateway'].includes(f[0]));
+    groups.halozat.fields.push(['nativeProtect', 'Natív VLAN hopping elleni védelem', 'toggle', 'Külön, nem használt natív VLAN + switchport nonegotiate. Mindkét trönkvégen egyezzen!'], ['nativeVlan', 'Elkülönített natív VLAN', 'number', 2, 4094]);
+    groups.hozzaferes.fields.push(['privilege', 'Helyi felhasználó jogosultsági szintje', 'number', 0, 15], ['vtyEnd', 'Utolsó VTY-vonal', 'select', ['4', '15']], ['aaa', 'AAA hitelesítés bekapcsolása', 'toggle', 'Konzolhoz helyi mentőfiók, VTY-hoz szervercsoport + local fallback. Elutasításkor nincs helyi fallback!'], ['aaaType', 'AAA kiszolgáló típusa', 'select', ['local', 'tacacs', 'radius']], ['aaaIP', 'TACACS+ / RADIUS szerver IPv4-címe'], ['aaaKey', 'AAA megosztott kulcs', 'password']);
+    groups.kapcsolo.fields.push(['untrusted', 'Végponti port kifejezetten nem megbízható', 'toggle', 'DHCP Snooping és DAI esetén no trust.'], ['dhcpTrust', 'DHCP uplink megbízhatónak jelölése', 'toggle'], ['dai', 'Dynamic ARP Inspection (DAI)', 'toggle', 'DHCP Snooping kötéseket használ. Statikus IP-khez külön ARP ACL kellhet.'], ['daiTrust', 'DAI uplink megbízhatónak jelölése', 'toggle'], ['globalBpdu', 'Globális PortFast és BPDU Guard alapérték', 'toggle', 'Minden nem trönk port szerepét ellenőrizd alkalmazás előtt.'], ['storm', 'Broadcast/multicast storm control', 'toggle'], ['stormLevel', 'Viharvédelem küszöb (%)', 'number', 0.01, 100]);
+    groups.routing = {
+      label: 'Routing és NAT', fields: [
+        ['route', 'Első statikus útvonal célhálózata'], ['routeMask', 'Első statikus útvonal maszkja'], ['gateway', 'Első statikus útvonal következő ugrása'],
+        ['extraRoutes', 'További statikus útvonalak (hálózat maszk következő-ugrás, soronként)', 'textarea'],
+        ['defaultRoute', 'Külön alapértelmezett útvonal', 'toggle'], ['defaultGateway', 'Alapértelmezett átjáró'],
+        ['ospf', 'OSPFv2 engedélyezése', 'toggle'], ['ospfProcess', 'OSPF folyamatazonosító', 'number', 1, 65535], ['routerId', 'OSPF routerazonosító'],
+        ['ospfNetworks', 'OSPF hálózatok (hálózat wildcard terület, soronként)', 'textarea'],
+        ['ospfPassive', 'Minden interfész passzív alapértelmezésben', 'toggle'], ['ospfActive', 'Aktív szomszédsági interfész (passive-default esetén)'],
+        ['nat', 'PAT / NAT overload engedélyezése', 'toggle'], ['natInside', 'Belső NAT-interfész'], ['natOutside', 'Külső NAT-interfész'], ['natNet', 'NAT belső hálózat'], ['natMask', 'NAT hálózati maszk']
+      ]
+    };
+    groups.monitoring = {
+      label: 'Szolgáltatások és felügyelet', fields: [
+        ['dhcpServer', 'DHCP-kiszolgáló pool', 'toggle'], ['pool', 'DHCP pool neve'], ['poolNet', 'DHCP hálózat'], ['poolMask', 'DHCP hálózati maszk'], ['poolGateway', 'DHCP alapértelmezett átjáró'], ['dns', 'DNS-kiszolgálók (szóközzel elválasztva)'], ['excludedStart', 'Kizárt címtartomány kezdete'], ['excludedEnd', 'Kizárt címtartomány vége'],
+        ['ntp', 'NTP-kiszolgáló beállítása', 'toggle'], ['ntpIP', 'NTP szerver IPv4-címe'],
+        ['syslog', 'Távoli Syslog naplózás', 'toggle'], ['syslogIP', 'Syslog szerver IPv4-címe'], ['trap', 'Syslog súlyossági küszöb', 'select', ['0', '1', '2', '3', '4', '5', '6', '7']],
+        ['snmp', 'SNMPv3 authPriv felügyelet', 'toggle', 'SHA hitelesítés és AES-128 titkosítás. SNMPv1/v2c community nem készül.'], ['snmpGroup', 'SNMPv3 csoport neve'], ['snmpUser', 'SNMPv3 felhasználó neve'], ['snmpAuth', 'SNMP hitelesítési jelszó (min. 8 karakter)', 'password'], ['snmpPriv', 'SNMP titkosítási jelszó (min. 8 karakter)', 'password'], ['lldp', 'LLDP globális engedélyezése', 'toggle', 'Kikapcsolva: no lldp run. A CDP külön szabályozható.']
+      ]
+    };
+    const secretFields = ['secret', 'consolePass', 'vtyPass', 'sshPass', 'aaaKey', 'snmpAuth', 'snmpPriv'];
+    const baseline = { ...c };
+    let activeGroup = 'alap', commands = '', configValid = true, activeStarter = '';
+    const selectLabel = { mixed: 'Vegyes labor (router + switch)', switch: 'Layer 2 switch', router: 'Router', restrict: 'Korlátozás és naplózás (restrict)', shutdown: 'Port leállítása (shutdown)', protect: 'Csendes eldobás (protect)', standard: 'Standard – forráscím alapján', extended: 'Kiterjesztett – TCP/SSH forgalom', local: 'Csak helyi adatbázis', tacacs: 'TACACS+ szervercsoport', radius: 'RADIUS szervercsoport' };
+    function renderConfigFields() {
+      const tabColors = { alap: '#d3ff78', halozat: '#94caff', hozzaferes: '#d5b4ff', kapcsolo: '#83e6c8', vedelem: '#ffbf99', routing: '#ffda88', monitoring: '#9adce8' };
+      $('#config-tabs').innerHTML = Object.entries(groups).map(([id, g]) => `<button type="button" id="tab-${id}" class="btn" style="--tab-color:${tabColors[id]}" role="tab" aria-controls="config-fields" aria-selected="${id === activeGroup}" data-group="${id}">${g.label}</button>`).join('');
+      $('#config-fields').setAttribute('role', 'tabpanel'); $('#config-fields').setAttribute('aria-labelledby', `tab-${activeGroup}`);
+      $('#config-fields').innerHTML = groups[activeGroup].fields.map(([key, label, type, min, max]) => {
+        if (type === 'toggle') return `<label class="toggle"><input data-key="${key}" type="checkbox" ${c[key] ? 'checked' : ''}><span>${esc(label)}${min ? `<small>${esc(min)}</small>` : ''}</span></label>`;
+        let input = type === 'select' ? `<select data-key="${key}">${min.map(v => `<option value="${v}" ${c[key] === v ? 'selected' : ''}>${esc(selectLabel[v] || (key === 'trap' ? ['Vészhelyzet', 'Riasztás', 'Kritikus', 'Hiba', 'Figyelmeztetés', 'Értesítés', 'Tájékoztató', 'Hibakeresés'][+v] : key === 'rsa' ? v + ' bit' : v))}</option>`).join('')}</select>` : type === 'textarea' ? `<textarea data-key="${key}" rows="3" spellcheck="false">${esc(c[key])}</textarea>` : `<input data-key="${key}" type="${type || 'text'}" value="${esc(c[key])}" ${type === 'number' ? `min="${min}" max="${max}" step="${key === 'stormLevel' ? '0.01' : '1'}"` : ''} ${type === 'password' ? 'autocomplete="new-password"' : ''}>`;
+        if (['mask', 'routeMask', 'poolMask', 'natMask'].includes(key)) input += `<output class="mask-hint" data-mask-output="${key}">Cisco wildcard: ${subnet(c[key]) ? invertMask(c[key]) : 'érvénytelen maszk'}</output>`;
+        return `<label class="field" style="margin-top:15px">${esc(label)}${input}</label>`;
+      }).join('');
+    }
+    $('#config-tabs').onclick = e => { const b = e.target.closest('[data-group]'); if (b) { activeGroup = b.dataset.group; renderConfigFields(); $(`#tab-${activeGroup}`).focus(); } };
+    $('#config-form').onsubmit = e => e.preventDefault();
+    $('#config-form').oninput = e => {
+      const key = e.target.dataset.key; if (!key) return; c[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+      if (activeStarter) { activeStarter = ''; renderStarterCards(); }
+      if (['mask', 'routeMask', 'poolMask', 'natMask'].includes(key)) { const hint = $(`[data-mask-output="${key}"]`); if (hint) hint.textContent = 'Cisco wildcard: ' + (subnet(c[key]) ? invertMask(c[key]) : 'érvénytelen maszk'); }
+      if (key === 'bpdu' && c.bpdu && c.rootGuard) { c.rootGuard = false; notify('A Root Guard kikapcsolva: a két védelmet külön portszerephez használd.'); renderConfigFields(); }
+      if (key === 'rootGuard' && c.rootGuard && c.bpdu) { c.bpdu = false; notify('A BPDU Guard kikapcsolva: a két védelmet külön portszerephez használd.'); renderConfigFields(); }
+      generate();
+    };
+    const ipv4 = s => /^\d{1,3}(\.\d{1,3}){3}$/.test(s) && s.split('.').every(n => +n >= 0 && +n <= 255);
+    const bits = s => s.split('.').map(n => (+n).toString(2).padStart(8, '0')).join('');
+    const subnet = s => ipv4(s) && /^1*0*$/.test(bits(s));
+    const wildcard = s => ipv4(s) && /^0*1*$/.test(bits(s));
+    const vlanList = s => /^\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*$/.test(s) && s.split(',').every(part => { const [a, b = a] = part.split('-').map(Number); return a >= 1 && b <= 4094 && a <= b; });
+    function generate() {
+      const errors = [], warnings = []; const out = ['! little node – Cisco IOS konfiguracios sablon', '! Ellenorizd az eszkoz es az IOS-verzio kompatibilitasat.', '! Router es switch parancsokat is tartalmazhat; csak a relevans reszeket alkalmazd.', 'enable', 'configure terminal'];
+      const check = (ok, message) => { if (!ok) errors.push(message); };
+      check(/^[A-Za-z][A-Za-z0-9-]{0,62}$/.test(c.hostname), 'Az eszköznév betűvel kezdődjön, csak ASCII betűt, számot és kötőjelet tartalmazhat (1–63 karakter).');
+      ['iface', 'trunk', 'port', 'trusted'].forEach(k => check(/^[A-Za-z][A-Za-z0-9/.-]{0,63}$/.test(c[k]), 'Érvénytelen interfésznév: ' + c[k]));
+      check(ipv4(c.ip), 'Hibás interfész IP-cím.'); check(subnet(c.mask), 'Hibás vagy nem folytonos alhálózati maszk.');
+      check(ipv4(c.route) && ipv4(c.gateway) && subnet(c.routeMask), 'Hibás statikus útvonal vagy maszk.');
+      check(/^\d+$/.test(c.vlan) && +c.vlan >= 1 && +c.vlan <= 4094, 'A VLAN azonosító 1 és 4094 közötti egész szám legyen.');
+      check(/^[A-Za-z0-9_-]{1,32}$/.test(c.vlanName), 'A VLAN neve 1–32 ASCII betű, szám, aláhúzás vagy kötőjel lehet.');
+      check(c.iface.toLowerCase() !== c.trunk.toLowerCase(), 'A routolt interfész és a trönk interfész nem egyezhet.');
+      if (c.portSecurity || c.bpdu || c.rootGuard || c.portNoCdp || c.storm || c.dhcp || c.dai) check(![c.iface, c.trunk].map(v => v.toLowerCase()).includes(c.port.toLowerCase()), 'A védendő port különbözzön a routolt és trönk interfésztől.');
+      if (c.dhcp) { check(vlanList(c.dhcpVlans), 'Hibás DHCP VLAN-lista (például: 10,20-25).'); check(c.port.toLowerCase() !== c.trusted.toLowerCase(), 'A DHCP uplink nem lehet a védendő végponti port.'); }
+      [['timeout', 1, 120], ...(c.minLength ? [['min', 8, 64]] : []), ...(c.brute ? [['block', 1, 65535], ['attempts', 1, 65535], ['within', 1, 65535]] : []), ...(c.portSecurity ? [['maxMac', 1, 128]] : [])].forEach(([k, min, max]) => check(/^\d+$/.test(c[k]) && +c[k] >= min && +c[k] <= max, `Hibás számérték (${k}): ${min}–${max} közötti egész szám szükséges.`));
+      check(!/[\r\n\x00-\x1f#]/.test(c.banner), 'Az üzenet ne tartalmazzon sortörést, vezérlőkaraktert vagy # jelet.');
+      const passwordKeys = ['secret', 'consolePass', ...(c.ssh ? ['sshPass'] : ['vtyPass'])];
+      passwordKeys.forEach(k => { if (c[k]) { check(/^[\x21-\x7e]+$/.test(c[k]), 'A jelszó csak szóköz nélküli, nyomtatható ASCII-karaktereket tartalmazhat.'); if (c.minLength) check(c[k].length >= +c.min, 'Minden megadott jelszó érje el a minimum hosszt.'); } });
+      if (c.ssh) { check(/^[A-Za-z0-9.-]{1,100}$/.test(c.domain), 'Érvénytelen SSH-tartománynév.'); check(/^[A-Za-z0-9_.-]{1,32}$/.test(c.username), 'Érvénytelen SSH-felhasználónév.'); check(!!c.sshPass, 'Az SSH-hoz adj meg helyi felhasználói jelszót a Hozzáférés lapon.'); }
+      if (c.acl) { check(ipv4(c.adminNet) && wildcard(c.wildcard), 'Érvénytelen adminhálózat vagy nem folytonos wildcard maszk.'); if (ipv4(c.adminNet) && ipv4(c.wildcard)) check(c.adminNet.split('.').every((n, i) => (+n & +c.wildcard.split('.')[i]) === 0), 'Az adminhálózat hálózati cím legyen (a wildcard hostbitjei nullák).'); check(c.ssh || c.aclType === 'standard', 'A kiterjesztett SSH ACL-hez engedélyezd az SSH-t.'); warnings.push('Az ACL kizárhat a készülékről. A kiterjesztett VTY ACL platformfüggő; standard ACL használata ajánlott.'); }
+      if (!c.secret) warnings.push('Nincs enable secret megadva. A privilegizált hozzáférés védelmét külön ellenőrizd.');
+      out.push(`hostname ${c.hostname}`, 'no ip domain-lookup', `banner motd #${c.banner}#`);
+      if (c.minLength) out.push(`security passwords min-length ${c.min}`);
+      if (c.encryption) out.push('service password-encryption', '! A type 7 obfuszkacio visszafejtheto; hasznalj secret alapu hitelesitest.');
+      if (c.secret) out.push(`enable secret ${c.secret}`);
+      if (c.brute) out.push(`login block-for ${c.block} attempts ${c.attempts} within ${c.within}`);
+      if (c.noHttp) out.push('no ip http server'); if (c.noHttps) out.push('no ip http secure-server'); if (c.noCdp) out.push('no cdp run');
+      if (c.deviceType !== 'switch') out.push('! Routolt interfesz – switchen csak L3 kepesseggel alkalmazhato', `interface ${c.iface}`, ` ip address ${c.ip} ${c.mask}`, ' no shutdown', ' exit');
+      if (c.deviceType !== 'router') out.push('! VLAN es tronk – switch specifikus', `vlan ${c.vlan}`, ` name ${c.vlanName}`, ' exit', `interface ${c.trunk}`, ' switchport mode trunk', ` switchport trunk allowed vlan ${c.vlan}`, ' exit');
+      if (c.deviceType === 'switch') out.push('! Switch menedzsment SVI', `interface Vlan${c.vlan}`, ` ip address ${c.ip} ${c.mask}`, ' no shutdown', ' exit', `ip default-gateway ${c.gateway}`);
+      else out.push(`ip route ${c.route} ${c.routeMask} ${c.gateway}`);
+      if (c.portSecurity || c.bpdu || c.rootGuard || c.portNoCdp) {
+        out.push(`interface ${c.port}`);
+        if (c.portSecurity || c.bpdu) out.push(' switchport mode access', ` switchport access vlan ${c.vlan}`);
+        if (c.portSecurity) { out.push(' switchport port-security', ` switchport port-security maximum ${c.maxMac}`, ` switchport port-security violation ${c.violation}`); if (c.sticky) out.push(' switchport port-security mac-address sticky'); }
+        if (c.bpdu) out.push(' spanning-tree portfast', ' spanning-tree bpduguard enable');
+        if (c.rootGuard) out.push(' spanning-tree guard root'); if (c.portNoCdp) out.push(' no cdp enable'); out.push(' exit');
+      }
+      if (c.dhcp) out.push('ip dhcp snooping', `ip dhcp snooping vlan ${c.dhcpVlans}`, `interface ${c.trusted}`, ' ip dhcp snooping trust', ' exit');
+      if (c.ssh || c.aaa) out.push(`username ${c.username} privilege ${c.privilege} secret ${c.sshPass || '<ADJ_MEG_EROS_JELSZOT>'}`);
+      if (c.ssh) out.push(`ip domain-name ${c.domain}`, `crypto key generate rsa modulus ${c.rsa}`, 'ip ssh version 2', 'ip ssh time-out 60', 'ip ssh authentication-retries 3');
+      if (c.acl) { out.push(`ip access-list ${c.aclType} ADMIN-VTY`, ' remark Kizarolag megbizhato adminisztratori halozat'); out.push(c.aclType === 'standard' ? ` permit ${c.adminNet} ${c.wildcard}` : ` permit tcp ${c.adminNet} ${c.wildcard} any eq 22`); out.push(c.aclType === 'standard' ? ' deny any log' : ' deny ip any any log', ' exit'); }
+      const advanced = advancedConfig(); errors.push(...advanced.errors); warnings.push(...advanced.warnings); out.push(...advanced.lines);
+      out.push('line console 0', ` exec-timeout ${c.timeout} 0`, ' logging synchronous');
+      if (c.aaa) out.push(' login authentication HELYI-KONZOL');
+      else if (c.consolePass) out.push(` password ${c.consolePass}`, ' login'); else out.push('! Konzolhitelesitest kulon allits be a helyi hozzaferesi szabalyzat szerint.');
+      out.push(' exit', `line vty 0 ${c.vtyEnd}`, ` exec-timeout ${c.timeout} 0`, ' logging synchronous');
+      if (c.aaa) out.push(' login authentication TAVOLI-VTY');
+      if (c.ssh) { if (!c.aaa) out.push(' login local'); out.push(' transport input ssh'); } else if (c.vtyPass && !c.aaa) out.push(` password ${c.vtyPass}`, ' login'); else if (!c.aaa) warnings.push('SSH nélkül a VTY hozzáférést külön szabályozd; a sablon nem engedélyez Telnetet.');
+      if (c.acl) out.push(' access-class ADMIN-VTY in');
+      out.push(' exit', 'end', '! Ellenorzes: show running-config | section line vty', '! Minden letezo VTY-vonalat vedeni kell; ellenorizd a kivalasztott tartomanyt.', '! Ha minden rendben, kezzel ments: copy running-config startup-config');
+      configValid = errors.length === 0; commands = out.join('\n'); $('#config-output').textContent = commands;
+      $('#config-errors').textContent = [...errors.map(x => 'Hiba: ' + x), ...warnings.map(x => 'Figyelem: ' + x)].join('\n');
+      $('#download-config').disabled = !configValid; $('#copy-config').disabled = !configValid;
+      $('#config-filename').textContent = (/^[A-Za-z][A-Za-z0-9-]{0,62}$/.test(c.hostname) ? c.hostname : 'eszkoz') + '.txt' + (!configValid ? ' · kiegészítés szükséges' : '');
+    }
+    $('#download-config').onclick = () => { if (configValid) download(c.hostname + '.txt', commands); };
+    $('#copy-config').onclick = async () => {
+      if (!configValid) return;
+      try { if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(commands); else { const area = document.createElement('textarea'); area.value = commands; area.style.position = 'fixed'; area.style.left = '-9999px'; document.body.append(area); area.select(); const ok = document.execCommand('copy'); area.remove(); $('#copy-config').focus(); if (!ok) throw Error(); } notify('A konfiguráció a vágólapra került.'); } catch { notify('A böngésző letiltotta a másolást. Használd a Letöltés gombot.'); }
+    };
 
-    <section id="foglalas" class="booking-section">
-      <div class="wrap booking">
-        <div class="booking-intro reveal">
-          <div class="eyebrow">Online foglalás</div>
-          <h2>Foglalj szerelőállást.</h2>
-          <p class="muted">Válaszd ki, mire van szükséged. A kalkulátor azonnal megmutatja a várható árat és a foglalás
-            végét is.</p>
-          <div class="booking-note"><strong>Fontos:</strong> a foglalás jelenleg TXT fájlba ment.</div>
-        </div>
-        <form id="book" class="reveal delay-1">
-          <div class="form-grid">
-            <div><label for="name">Név</label><input id="name" required placeholder="Kovács Péter" autocomplete="name">
-            </div>
-            <div><label for="phone">Telefonszám</label><input id="phone" required placeholder="+36 30 123 4567"
-                autocomplete="tel"></div>
-            <div><label for="email">E-mail</label><input type="email" id="email" required placeholder="pelda@email.hu"
-                autocomplete="email"></div>
-          </div>
-          <div class="form-grid">
-            <div><label for="vehicle">Jármű</label><select id="vehicle">
-                <option>Autó</option>
-                <option>Motor</option>
-                <option>Egyéb jármű</option>
-              </select></div>
-            <div><label for="service">Szolgáltatás</label><select id="service">
-                <option value="3990">Sima szerelőállás - 3 990 Ft/óra</option>
-                <option value="5990" selected>Emelős szerelőállás - 5 990 Ft/óra</option>
-                <option value="14990">Szereld velem - 14 990 Ft/óra</option>
-              </select></div>
-          </div>
-          <div class="form-grid">
-            <div><label for="date">Foglalás dátuma</label><input type="date" id="date" required><small
-                class="field-help">A mai nap vagy egy későbbi nap választható.</small></div>
-            <div><label for="time">Kezdés időpontja</label><select id="time" required>
-                <option value="">Időpont kiválasztása…</option>
-              </select><small class="field-help">30 perces időközök.</small></div>
-          </div>
-          <div class="form-grid">
-            <div><label for="hours">Időtartam</label><select id="hours">
-                <option value="1">1 óra</option>
-                <option value="2" selected>2 óra</option>
-                <option value="3">3 óra</option>
-                <option value="4">4 óra</option>
-                <option value="5">5 óra</option>
-                <option value="6">6 óra</option>
-              </select></div>
-            <div class="end-time-box"><span>Várható befejezés</span><strong id="endTime">-</strong></div>
-          </div>
-          <label class="check"><input type="checkbox" id="diag"> <span>Diagnosztika <small>(+3 490
-                Ft)</small></span></label>
-          <label class="check"><input type="checkbox" id="tools"> <span>Speciális szerszámcsomag <small>(+1 990
-                Ft/óra)</small></span></label>
-          <label for="note">Megjegyzés</label><textarea id="note" rows="3"
-            placeholder="Pl. olajcsere és első fékbetétcsere"></textarea>
-          <div class="booking-summary" id="bookingSummary">
-            <div><span>Időpont</span><strong id="summaryDate">-</strong></div>
-            <div><span>Időtartam</span><strong id="summaryDuration">2 óra</strong></div>
-            <div><span>Várható összeg</span><strong id="total">11 980 Ft</strong></div>
-          </div>
-          <button class="btn" style="width:100%" type="submit">Foglalás megerősítése</button>
-          <div class="success" id="success" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-    </section>
+    // Közös hálózati műveletek – előjeles bitműveletek helyett unsigned eredménnyel.
+    function invertMask(mask) { return mask.split('.').map(n => 255 - Number(n)).join('.'); }
+    function ipNumber(ip) { return ip.split('.').reduce((value, part) => value * 256 + Number(part), 0); }
+    function ipText(value) { return [24, 16, 8, 0].map(shift => (value >>> shift) & 255).join('.'); }
+    function networkBase(ip, mask) { return (ipNumber(ip) & ipNumber(mask)) >>> 0; }
+    function aligned(ip, mask) { return ipv4(ip) && subnet(mask) && networkBase(ip, mask) === ipNumber(ip); }
+    function advancedConfig() {
+      const lines = [], errors = [], warnings = [];
+      const check = (valid, message) => { if (!valid) errors.push(message); };
+      const name = s => /^[A-Za-z][A-Za-z0-9_.-]{0,31}$/.test(s);
+      const iface = s => /^[A-Za-z][A-Za-z0-9/.-]{0,63}$/.test(s);
+      const integer = (value, min, max) => /^\d+$/.test(value) && +value >= min && +value <= max;
+      const rows = value => value.trim() ? value.trim().split(/\n/).filter(row => row.trim()).map(row => row.trim().split(/\s+/)) : [];
+      // A szabad szövegű listák saját soronkénti nyelvtant kapnak; CLI-befecskendezés nem engedett.
+      for (const [key, value] of Object.entries(c)) {
+        if (typeof value === 'string' && !['extraRoutes', 'ospfNetworks'].includes(key)) check(!/[\r\n\x00-\x1f\x7f]/.test(value), 'Vezérlőkarakter vagy sortörés nem adható meg egysoros mezőben.');
+      }
+      check(integer(c.privilege, 0, 15), 'A felhasználó jogosultsága 0–15 közötti egész szám legyen.');
+      check(['mixed', 'switch', 'router'].includes(c.deviceType), 'Ismeretlen konfigurációs céleszköz.');
+      check(['4', '15'].includes(c.vtyEnd), 'A VTY-tartomány vége 4 vagy 15 lehet.');
+      if (c.aaa) {
+        check(c.ssh, 'AAA mellett az SSH-hozzáférést is engedélyezd.');
+        check(name(c.username) && !!c.sshPass, 'AAA-hoz helyi mentőfelhasználó és titkos jelszó szükséges.');
+        check(['local', 'tacacs', 'radius'].includes(c.aaaType), 'Ismeretlen AAA-szervertípus.');
+        lines.push('! AAA: a helyi mentofiokot mar a tavoli hitelesites elott letrehoztuk.', 'aaa new-model');
+        if (c.aaaType !== 'local') {
+          check(ipv4(c.aaaIP), 'Hibás AAA-kiszolgálócím.');
+          check(/^[\x21-\x7e]{12,128}$/.test(c.aaaKey), 'Az AAA-kulcs 12–128 szóköz nélküli ASCII-karakter legyen.');
+          if (c.aaaType === 'tacacs') lines.push('tacacs server ADMIN-AAA', ` address ipv4 ${c.aaaIP}`, ` key 0 ${c.aaaKey}`, ' exit', 'aaa group server tacacs+ ADMIN-CSOPORT', ' server name ADMIN-AAA', ' exit', 'aaa authentication login TAVOLI-VTY group ADMIN-CSOPORT local');
+          else lines.push('radius server ADMIN-AAA', ` address ipv4 ${c.aaaIP} auth-port 1812 acct-port 1813`, ` key 0 ${c.aaaKey}`, ' exit', 'aaa group server radius ADMIN-CSOPORT', ' server name ADMIN-AAA', ' exit', 'aaa authentication login TAVOLI-VTY group ADMIN-CSOPORT local');
+          warnings.push('AAA: a helyi fallback csak elérhetetlen/hibázó szervernél működik, kifejezett elutasításnál nem. Először konzolról tesztelj.');
+        } else lines.push('aaa authentication login TAVOLI-VTY local');
+        lines.push('aaa authentication login HELYI-KONZOL local');
+      }
+      if (c.sourceRoute) lines.push('no ip source-route');
+      if (c.timestamps) lines.push('service timestamps log datetime msec');
+      if (c.proxyArp || c.redirects) { lines.push(`interface ${c.deviceType === 'switch' ? 'Vlan' + c.vlan : c.iface}`); if (c.proxyArp) lines.push(' no ip proxy-arp'); if (c.redirects) lines.push(' no ip redirects'); lines.push(' exit'); }
+      if (c.nativeProtect) {
+        check(integer(c.nativeVlan, 2, 4094) && c.nativeVlan !== c.vlan, 'A natív VLAN 2–4094 közötti, a felhasználói VLAN-tól eltérő érték legyen.');
+        lines.push(`vlan ${c.nativeVlan}`, ' name NEM-HASZNALT-NATIV', ' exit', `interface ${c.trunk}`, ` switchport trunk native vlan ${c.nativeVlan}`, ' switchport nonegotiate', ' exit');
+        warnings.push('Natív VLAN: mindkét trönkvégen egyező beállítás kell. A natív VLAN ne tartalmazzon végpontot vagy menedzsmentcímet.');
+      }
+      if (c.globalBpdu) lines.push('spanning-tree portfast default', 'spanning-tree portfast bpduguard default');
+      if (c.storm) {
+        check(/^\d+(\.\d{1,2})?$/.test(c.stormLevel) && +c.stormLevel > 0 && +c.stormLevel <= 100, 'A storm control küszöb 0,01–100% legyen (tizedesponttal).');
+        lines.push(`interface ${c.port}`, ` storm-control broadcast level ${c.stormLevel}`, ` storm-control multicast level ${c.stormLevel}`, ' exit');
+      }
+      if (c.dai) {
+        check(c.dhcp, 'DAI-hoz kapcsold be a DHCP Snoopingot, vagy külön tervezz statikus ARP ACL-t.');
+        lines.push(`ip arp inspection vlan ${c.dhcpVlans}`);
+        warnings.push('DAI: a statikus IP-című kliensekhez ARP ACL vagy más hiteles kötés szükséges lehet.');
+      }
+      if (c.dhcp || c.dai) {
+        check(c.trusted.toLowerCase() !== c.port.toLowerCase(), 'A megbízható uplink és a végponti port nem egyezhet.');
+        lines.push(`interface ${c.trusted}`);
+        if (c.dhcp) lines.push(c.dhcpTrust ? ' ip dhcp snooping trust' : ' no ip dhcp snooping trust');
+        if (c.dai) lines.push(c.daiTrust ? ' ip arp inspection trust' : ' no ip arp inspection trust'); lines.push(' exit');
+        if (c.untrusted) { lines.push(`interface ${c.port}`); if (c.dhcp) lines.push(' no ip dhcp snooping trust'); if (c.dai) lines.push(' no ip arp inspection trust'); lines.push(' exit'); }
+      }
+      const staticRows = rows(c.extraRoutes);
+      check(staticRows.length <= 100, 'Legfeljebb 100 további statikus útvonal adható meg.');
+      staticRows.slice(0, 100).forEach((r, i) => { check(r.length === 3 && aligned(r[0], r[1]) && ipv4(r[2]), `Hibás statikus útvonal a(z) ${i + 1}. sorban. Formátum: hálózat maszk következő-ugrás.`); if (r.length === 3) lines.push(`ip route ${r.join(' ')}`); });
+      check(aligned(c.route, c.routeMask), 'Az első statikus útvonal célja hálózati cím legyen.');
+      if (c.defaultRoute) { check(ipv4(c.defaultGateway), 'Hibás alapértelmezett átjáró.'); if (c.route === '0.0.0.0' && c.routeMask === '0.0.0.0') warnings.push('Az első statikus útvonal is default route. Azonos célnál ellenőrizd a több átjárót.'); if (!(c.route === '0.0.0.0' && c.routeMask === '0.0.0.0' && c.gateway === c.defaultGateway)) lines.push(`ip route 0.0.0.0 0.0.0.0 ${c.defaultGateway}`); }
+      if (c.ospf) {
+        check(integer(c.ospfProcess, 1, 65535) && ipv4(c.routerId) && ipNumber(c.routerId) > 0, 'Hibás OSPF folyamatazonosító vagy routerazonosító.');
+        const networks = rows(c.ospfNetworks); check(networks.length > 0 && networks.length <= 100, 'Adj meg 1–100 OSPF hálózati sort.');
+        lines.push(`router ospf ${c.ospfProcess}`, ` router-id ${c.routerId}`);
+        networks.slice(0, 100).forEach((r, i) => { check(r.length === 3 && ipv4(r[0]) && wildcard(r[1]) && integer(r[2], 0, 4294967295) && aligned(r[0], invertMask(r[1] || '')), `Hibás OSPF hálózat a(z) ${i + 1}. sorban. Formátum: hálózat wildcard terület-szám.`); if (r.length === 3) lines.push(` network ${r[0]} ${r[1]} area ${r[2]}`); });
+        if (c.ospfPassive) { check(iface(c.ospfActive), 'Hibás aktív OSPF-interfész.'); lines.push(' passive-interface default', ` no passive-interface ${c.ospfActive}`); } lines.push(' exit');
+      }
+      if (c.dhcpServer) {
+        check(name(c.pool), 'Hibás DHCP poolnév.'); check(aligned(c.poolNet, c.poolMask), 'A DHCP pool hálózati címe vagy maszkja hibás.');
+        const dns = c.dns.trim().split(/\s+/); check(dns.length >= 1 && dns.length <= 8 && dns.every(ipv4), 'Adj meg 1–8 érvényes DNS IPv4-címet.');
+        const hostInPool = ip => ipv4(ip) && subnet(c.poolMask) && networkBase(ip, c.poolMask) === ipNumber(c.poolNet) && ipNumber(ip) > ipNumber(c.poolNet) && ipNumber(ip) < ipNumber(c.poolNet) + 2 ** (32 - bits(c.poolMask).replace(/0/g, '').length) - 1;
+        check(hostInPool(c.poolGateway), 'A DHCP átjáró használható cím legyen a pool hálózatában.');
+        check(hostInPool(c.excludedStart) && hostInPool(c.excludedEnd) && ipNumber(c.excludedStart) <= ipNumber(c.excludedEnd), 'A kizárt DHCP-címtartomány legyen növekvő és a poolon belüli.');
+        check(ipNumber(c.poolGateway) >= ipNumber(c.excludedStart) && ipNumber(c.poolGateway) <= ipNumber(c.excludedEnd), 'Zárd ki a DHCP átjáró címét a kiosztható tartományból.');
+        lines.push(`ip dhcp excluded-address ${c.excludedStart} ${c.excludedEnd}`, `ip dhcp pool ${c.pool}`, ` network ${c.poolNet} ${c.poolMask}`, ` default-router ${c.poolGateway}`, ` dns-server ${dns.join(' ')}`, ' exit');
+      }
+      if (c.nat) {
+        check(iface(c.natInside) && iface(c.natOutside) && c.natInside.toLowerCase() !== c.natOutside.toLowerCase(), 'A NAT belső és külső interfésze legyen érvényes és különböző.');
+        check(aligned(c.natNet, c.natMask), 'Hibás NAT hálózati cím vagy maszk.');
+        lines.push('ip access-list standard NAT-BELSO', ` permit ${c.natNet} ${invertMask(c.natMask)}`, ' exit', `interface ${c.natInside}`, ' ip nat inside', ' exit', `interface ${c.natOutside}`, ' ip nat outside', ' exit', `ip nat inside source list NAT-BELSO interface ${c.natOutside} overload`);
+        warnings.push('NAT: az interfészek IP-címeit és a visszirányú útvonalat külön ellenőrizd; az ACL nem tűzfalszabály.');
+      }
+      if (c.ntp) { check(ipv4(c.ntpIP), 'Hibás NTP-szervercím.'); lines.push(`ntp server ${c.ntpIP}`); }
+      if (c.syslog) { check(ipv4(c.syslogIP) && integer(c.trap, 0, 7), 'Hibás Syslog-cím vagy súlyossági szint.'); lines.push(`logging host ${c.syslogIP}`, `logging trap ${c.trap}`); }
+      if (c.snmp) {
+        check(name(c.snmpGroup) && name(c.snmpUser), 'Hibás SNMPv3 csoport- vagy felhasználónév.');
+        check(/^[\x21-\x7e]{8,64}$/.test(c.snmpAuth) && /^[\x21-\x7e]{8,64}$/.test(c.snmpPriv), 'Az SNMPv3 auth/priv jelszavak 8–64 szóköz nélküli ASCII-karakterből álljanak.');
+        lines.push(`snmp-server group ${c.snmpGroup} v3 priv`, `snmp-server user ${c.snmpUser} ${c.snmpGroup} v3 auth sha ${c.snmpAuth || '<HITELESITESI-JELSZO>'} priv aes 128 ${c.snmpPriv || '<TITKOSITASI-JELSZO>'}`);
+        warnings.push('SNMPv3: SHA/AES támogatás és erősebb SHA-2 lehetőség IOS-függő. A felügyeleti hozzáférést hálózati ACL-lel is védd. Meglévő v1/v2c community-ket külön távolítsd el.');
+      }
+      lines.push(c.lldp ? 'lldp run' : 'no lldp run');
+      return { lines, errors, warnings };
+    }
 
-    <section id="gyik" class="dark2 faq-section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">GYIK</div>
-          <h2>Gyakran felmerülő kérdések</h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq reveal">
-            <summary>Kell saját szerszámot hoznom?</summary>
-            <p class="muted">Nem feltétlenül. Alap kéziszerszámok rendelkezésre állnak, speciális eszközök pedig külön
-              kérhetők.</p>
-          </details>
-          <details class="faq reveal">
-            <summary>Előre kell időpontot foglalni?</summary>
-            <p class="muted">Igen, érdemes előre lefoglalni a kívánt állást és időpontot, hogy tervezhető legyen a
-              munka.</p>
-          </details>
-          <details class="faq reveal">
-            <summary>Lehet szakembert is kérni?</summary>
-            <p class="muted">Igen. A „Szereld velem” szolgáltatásnál szakmai segítséget is kérhetsz.</p>
-          </details>
-          <details class="faq reveal">
-            <summary>Hol található a műhely?</summary>
-            <p class="muted">Mátraderecskén, Heves megyében. A pontos útvonalhoz használd a Kapcsolat résznél található
-              térképet és útvonaltervezést.</p>
-          </details>
-        </div>
-      </div>
-    </section>
+    // RENDSZERGAZDAI ESZKÖZÖK – kizárólag helyi JavaScript.
+    pageInfo.eszkozok = ['Rendszergazdai eszközök', 'Apró eszközök. Napi segítség.', 'Alhálózat-tervezés, biztonságos jelszavak és jegyzetek – minden a böngészőben.'];
+    function calculateSubnet() {
+      const ip = $('#calc-ip').value.trim(), value = $('#calc-mask').value.trim();
+      let prefix, mask;
+      if (/^\/?\d{1,2}$/.test(value)) { prefix = +value.replace('/', ''); if (prefix <= 32) mask = ipText(prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0); }
+      else if (subnet(value)) { mask = value; prefix = bits(mask).replace(/0/g, '').length; }
+      if (!ipv4(ip) || mask === undefined) { $('#subnet-results').innerHTML = '<div class="notice warning">Adj meg érvényes IPv4-címet és /0–/32 CIDR-t vagy folytonos maszkot.</div>'; return; }
+      const network = networkBase(ip, mask), total = 2 ** (32 - prefix), broadcast = network + total - 1, hosts = prefix >= 31 ? total : total - 2;
+      const results = [['Hálózati cím', ipText(network) + '/' + prefix], ['Broadcast cím', prefix >= 31 ? 'Nem alkalmazható' : ipText(broadcast)], ['Első használható IP', ipText(prefix >= 31 ? network : network + 1)], ['Utolsó használható IP', ipText(prefix >= 31 ? broadcast : broadcast - 1)], ['Használható hosztok', hosts.toLocaleString('hu-HU')], ['Összes cím', total.toLocaleString('hu-HU')], ['Alhálózati maszk', mask], ['Cisco wildcard', invertMask(mask)]];
+      $('#subnet-results').innerHTML = '<dl class="results">' + results.map(([label, val]) => `<div class="result"><dt>${label}</dt><dd>${val}</dd></div>`).join('') + '</dl>';
+    }
+    $('#calc-ip').oninput = calculateSubnet; $('#calc-mask').oninput = calculateSubnet;
+    function quickSubnet() {
+      const value = $('#quick-cidr').value.trim(), match = value.match(/^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})$/);
+      if (!match || !ipv4(match[1]) || +match[2] > 32) { $('#quick-subnet-results').innerHTML = '<span class="quick-error">Érvényes cím szükséges, például 192.168.1.42/24.</span>'; return; }
+      const prefix = +match[2], mask = ipText(prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0), network = networkBase(match[1], mask), total = 2 ** (32 - prefix), last = network + total - 1;
+      const values = [['Hálózati cím', ipText(network)], ['Szórási cím', prefix >= 31 ? 'Nem alkalmazható' : ipText(last)], ['Cisco wildcard', invertMask(mask)], ['Használható IP-k', (prefix >= 31 ? total : total - 2).toLocaleString('hu-HU') + ' db'], ['Tartomány', ipText(prefix >= 31 ? network : network + 1) + ' – ' + ipText(prefix >= 31 ? last : last - 1)]];
+      $('#quick-subnet-results').innerHTML = values.map(([label, result]) => `<div><span>${label}:</span><strong>${esc(result)}</strong></div>`).join('');
+    }
+    $('#quick-cidr').oninput = quickSubnet;
+    quickSubnet();
+    let generatedPassword = '';
+    function secureIndex(max) {
+      if (!globalThis.crypto?.getRandomValues) throw Error('A Web Crypto nem érhető el ebben a böngészőben.');
+      const sample = new Uint32Array(1), limit = Math.floor(4294967296 / max) * max;
+      do { crypto.getRandomValues(sample); } while (sample[0] >= limit);
+      return sample[0] % max;
+    }
+    function makePassword(psk = false) {
+      try {
+        const length = psk ? 64 : Number($('#password-length').value);
+        if (!Number.isInteger(length) || length < 8 || length > 256) throw Error('A hossz 8–256 közötti egész szám legyen.');
+        const sets = psk ? ['0123456789abcdef'] : [['#pw-upper', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], ['#pw-lower', 'abcdefghijklmnopqrstuvwxyz'], ['#pw-number', '0123456789'], ['#pw-symbol', '!@#$%&*+-_=?:.']].filter(([id]) => $(id).checked).map(([, set]) => set);
+        if (!sets.length) throw Error('Válassz legalább egy karaktercsoportot.');
+        const alphabet = sets.join(''), chars = sets.map(set => set[secureIndex(set.length)]);
+        while (chars.length < length) chars.push(alphabet[secureIndex(alphabet.length)]);
+        for (let i = chars.length - 1; i > 0; i--) { const j = secureIndex(i + 1);[chars[i], chars[j]] = [chars[j], chars[i]]; }
+        generatedPassword = chars.join(''); $('#password-result').textContent = generatedPassword;
+      } catch (error) { notify(error.message); }
+    }
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return; }
+      const previous = document.activeElement, area = document.createElement('textarea'); area.value = text; area.style.position = 'fixed'; area.style.left = '-9999px'; document.body.append(area);
+      try { area.select(); if (!document.execCommand('copy')) throw Error(); } finally { area.remove(); previous?.focus(); }
+    }
+    $('#generate-password').onclick = () => makePassword();
+    $('#generate-psk').onclick = () => makePassword(true);
+    $('#copy-password').onclick = async () => { if (!generatedPassword) { notify('Először generálj egy jelszót vagy PSK-t.'); return; } try { await copyText(generatedPassword); notify('A generált érték a vágólapra került.'); } catch { notify('Másolás letiltva. Jelöld ki a generált értéket, és másold kézzel.'); } };
+    let notes = read('ln-hu-notes', ''); if (typeof notes !== 'string') notes = ''; $('#admin-notes').value = notes;
+    $('#admin-notes').oninput = e => { notes = e.target.value; const ok = save('ln-hu-notes', notes); $('#notes-status').textContent = ok ? 'Helyben mentve · ' + new Date().toLocaleTimeString('hu-HU') : 'A mentés nem sikerült. Töltsd le a jegyzetet a bezárás előtt.'; };
+    $('#download-notes').onclick = () => download('rendszergazdai-jegyzetek.txt', notes);
+    let searchEngine = 'google';
+    function selectEngine(engine) { searchEngine = engine; $$('[data-engine]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.engine === engine))); }
+    $$('[data-engine]').forEach(b => b.onclick = () => selectEngine(b.dataset.engine));
+    $('#multi-search').onsubmit = e => { e.preventDefault(); const query = $('#multi-query').value.trim(); if (!query) return; const urls = { google: 'https://www.google.com/search?q=', youtube: 'https://www.youtube.com/results?search_query=', github: 'https://github.com/search?q=' }; window.open(urls[searchEngine] + encodeURIComponent(query), '_blank', 'noopener,noreferrer'); };
+    $('#multi-query').addEventListener('keydown', e => { if (e.altKey && ['1', '2', '3'].includes(e.key)) { e.preventDefault(); selectEngine(['google', 'youtube', 'github'][Number(e.key) - 1]); } });
+    $('#multi-query').title = 'Alt+1: Google · Alt+2: YouTube · Alt+3: GitHub';
+    function tick() { $('#live-clock').textContent = new Date().toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); $('#clock-date').textContent = new Date().toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'long' }); }
+    tick(); setInterval(tick, 1000);
 
-    <section id="kapcsolat" class="contact-section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">Kapcsolat</div>
-          <h2>Kérdésed van? Keress minket.</h2>
-          <p class="muted">Telefonon, e-mailben vagy személyesen a műhelynél.</p>
-        </div>
-        <div class="contact">
-          <div class="card reveal">
-            <h3>📞 Telefon</h3>
-            <p><a href="tel:+36305552026">+36 30 555 2026</a></p>
-          </div>
-          <div class="card reveal delay-1">
-            <h3>✉️ E-mail</h3>
-            <p><a href="mailto:info@csinaldmagadmuhely.hu">info@csinaldmagadmuhely.hu</a></p>
-          </div>
-          <div class="card reveal delay-2">
-            <h3>📍 Műhely</h3>
-            <p>Mátraderecske, Heves megye</p>
-          </div>
-        </div>
-        <div class="map-card reveal">
-          <div>
-            <div class="eyebrow">Útvonal</div>
-            <h3>Találkozzunk a műhelyben.</h3>
-            <p class="muted">Nyisd meg a helyszínt térképen, és indíts útvonaltervezést.</p><a class="btn"
-              target="_blank" rel="noopener"
-              href="https://www.google.com/maps/search/?api=1&query=Csin%C3%A1ld+Magad+M%C5%B1hely+M%C3%A1traderecske">Megnyitás
-              Google Térképen ↗</a>
-          </div><iframe title="Csináld Magad Műhely - Mátraderecske térkép" loading="lazy"
-            src="https://www.google.com/maps?q=M%C3%A1traderecske%2C%20Heves%20v%C3%A1rmegye&output=embed"></iframe>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap"><span>© 2026 Csináld Magad Műhely</span><span>Autó · Motor · Te magad</span></div>
-  </footer>
-  <script src="script.js"></script>
+    // Beépített, titokmentes alapsablonok. A saját sablonoktól függetlenek.
+    const STARTER_TEMPLATES = [
+      { id: 'switch', name: 'Alap switch', icon: 'grid', description: 'Menedzsment VLAN, trönk, SSH és biztonságos végponti port.', detail: 'L2 · VLAN 10 · Port Security', config: { deviceType: 'switch', hostname: 'SW-Alap', iface: 'Vlan10', portSecurity: true, bpdu: true, sticky: true, route: '0.0.0.0', gateway: '192.168.1.254' } },
+      { id: 'router', name: 'Otthoni router', icon: 'activity', description: 'Belső interfész, alapértelmezett útvonal és SSH-hozzáférés.', detail: 'L3 · Statikus útvonal · SSH v2', config: { deviceType: 'router', hostname: 'R-Otthon', iface: 'GigabitEthernet0/0', ip: '192.168.1.1', route: '0.0.0.0', routeMask: '0.0.0.0', gateway: '192.168.1.254' } },
+      { id: 'ssh', name: 'Biztonságos SSH', icon: 'terminal', description: '4096 bites RSA, helyi adminfiók és menedzsment ACL.', detail: 'RSA 4096 · Admin ACL · Hardening', config: { deviceType: 'router', hostname: 'R-Biztonsagos', rsa: '4096', acl: true, aclType: 'standard', adminNet: '192.168.1.0', wildcard: '0.0.0.255', noCdp: true } }
+    ];
+    function starterConfig(id) {
+      const template = STARTER_TEMPLATES.find(t => t.id === id); if (!template) return null;
+      const next = { ...baseline, ...template.config };
+      secretFields.forEach(key => next[key] = '');
+      return next;
+    }
+    function renderStarterCards() {
+      $('#starter-templates').innerHTML = STARTER_TEMPLATES.map(t => `<button type="button" class="starter-card" data-starter="${t.id}" aria-pressed="${activeStarter === t.id}"><span class="row">${icon(t.icon)}<span class="small">${activeStarter === t.id ? 'Aktív sablon' : 'Betöltés ↗'}</span></span><strong>${t.name}</strong><p>${t.description}</p><span class="small">${t.detail}</span></button>`).join('');
+    }
+    $('#starter-templates').onclick = e => {
+      const button = e.target.closest('[data-starter]'); if (!button) return;
+      if (!confirm('Betöltöd az alapsablont? Az aktuális beállításokat és jelszavakat lecseréli.')) return;
+      const next = starterConfig(button.dataset.starter); if (!next) return;
+      Object.assign(c, next); activeStarter = button.dataset.starter; activeGroup = 'hozzaferes';
+      renderStarterCards(); renderConfigFields(); generate();
+      $('#config-tabs').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      notify('Alapsablon betöltve. Add meg az SSH- és enable jelszavakat; a többi mezőt igazítsd az eszközödhöz.');
+    };
+    renderStarterCards();
+
+    // SABLONOK – a titkok soha nem kerülnek a tartós konfigurációba.
+    function sanitizedConfig(input) {
+      const output = {};
+      for (const [key, value] of Object.entries(baseline)) {
+        if (secretFields.includes(key)) continue;
+        const item = input?.[key]; if (typeof item !== typeof value) continue;
+        if (typeof item === 'string' && item.length > 12000) continue;
+        const definition = Object.values(groups).flatMap(g => g.fields).find(f => f[0] === key);
+        if (definition?.[2] === 'select' && !definition[3].includes(item)) continue;
+        output[key] = item;
+      }
+      return output;
+    }
+    function validPresetList(list) {
+      return Array.isArray(list) && list.length <= 50 && list.every(p => p && typeof p.name === 'string' && p.name.trim() && p.name.length <= 60 && p.config && typeof p.config === 'object' && !Array.isArray(p.config));
+    }
+    let presets = read('ln-hu-presets', []); if (!validPresetList(presets)) presets = []; presets = presets.map(p => ({ name: p.name, config: sanitizedConfig(p.config) }));
+    function renderPresets() { $('#preset-select').innerHTML = '<option value="">Válassz sablont…</option>' + presets.map((p, i) => `<option value="${i}">${esc(p.name)}</option>`).join(''); }
+    $('#save-preset').onclick = () => {
+      const name = $('#preset-name').value.trim(); if (!name) { notify('Adj nevet a sablonnak.'); $('#preset-name').focus(); return; }
+      const existing = presets.findIndex(p => p.name === name); if (existing >= 0 && !confirm('Felülírod az azonos nevű sablont?')) return;
+      if (existing < 0 && presets.length >= 50) { notify('Legfeljebb 50 sablon menthető.'); return; }
+      const preset = { name, config: sanitizedConfig(c) }; if (existing >= 0) presets[existing] = preset; else presets.push(preset);
+      const ok = save('ln-hu-presets', presets); renderPresets(); $('#preset-select').value = String(presets.findIndex(p => p.name === name)); if (ok) notify('Sablon elmentve, jelszavak és kulcsok nélkül.');
+    };
+    $('#load-preset').onclick = () => {
+      if ($('#preset-select').value === '') { notify('Először válassz egy sablont.'); return; }
+      const preset = presets[Number($('#preset-select').value)]; if (!preset) return;
+      if (!confirm('Betöltöd a sablont? A jelenlegi mezők és jelszavak lecserélődnek.')) return;
+      Object.assign(c, baseline, sanitizedConfig(preset.config)); secretFields.forEach(key => c[key] = ''); activeStarter = ''; renderStarterCards();
+      $('#preset-name').value = preset.name; renderConfigFields(); generate(); notify('Sablon betöltve. A szükséges jelszavakat add meg újra.');
+    };
+    $('#delete-preset').onclick = () => {
+      if ($('#preset-select').value === '') { notify('Válassz törlendő sablont.'); return; }
+      if (!confirm('Biztosan törlöd a kiválasztott sablont?')) return;
+      presets.splice(Number($('#preset-select').value), 1); save('ln-hu-presets', presets); renderPresets();
+    };
+    // Teljes munkaterület-mentés: kompatibilis a régi, csak könyvjelzős JSON-listával is.
+    $('#export-bookmarks').innerHTML = icon('download') + 'Teljes munkaterület exportálása';
+    $('#import-bookmarks').previousElementSibling.innerHTML = icon('upload') + 'Munkaterület importálása';
+    $('#import-bookmarks').parentElement.nextElementSibling.textContent = 'A mentés tartalmazza a neved, könyvjelzőidet, jegyzeteidet és titokmentes sablonjaidat. A projekttömböt a HTML-fájllal együtt mentsd. Import előtt készíts exportot.';
+    $('#export-bookmarks').onclick = () => download('little-node-mentes.json', JSON.stringify({ format: 'little-node', version: 1, name: displayName, bookmarks, notes, presets: presets.map(p => ({ name: p.name, config: sanitizedConfig(p.config) })) }, null, 2), 'application/json');
+    $('#import-bookmarks').onchange = async e => {
+      try {
+        const file = e.target.files[0]; if (!file) return; if (file.size > 2000000) throw Error();
+        const input = JSON.parse(await file.text()), legacy = Array.isArray(input), list = legacy ? input : input.bookmarks;
+        if (!validBookmarks(list)) throw Error();
+        if (!legacy && (input.format !== 'little-node' || input.version !== 1 || typeof input.name !== 'string' || input.name.length > 40 || !input.name.trim() || typeof input.notes !== 'string' || input.notes.length > 100000 || !validPresetList(input.presets))) throw Error();
+        if (!confirm('Felülírod a jelenlegi ' + (legacy ? 'könyvjelzőket' : 'helyi munkaterületet') + ' az importált adatokkal?')) return;
+        bookmarks = list.map((b, i) => ({ ...b, id: Date.now() + i, symbol: String(b.symbol || b.name[0]).slice(0, 2) })); let ok = save('ln-hu-bookmarks', bookmarks);
+        if (!legacy) { displayName = input.name; notes = input.notes; presets = input.presets.map(p => ({ name: p.name, config: sanitizedConfig(p.config) })); for (const [key, value] of [['ln-hu-name', displayName], ['ln-hu-notes', notes], ['ln-hu-presets', presets]]) if (!save(key, value)) ok = false; $('#admin-notes').value = notes; renderProfile(); renderPresets(); navigate(); }
+        renderBookmarks(); if (ok) notify('A mentés importálása sikerült.');
+      } catch { notify('Hibás vagy túl nagy mentés. Érvényes little node JSON-fájlt válassz (legfeljebb 2 MB).'); } finally { e.target.value = ''; }
+    };
+    const cheat = document.createElement('details'); cheat.className = 'panel cheatsheet';
+    cheat.innerHTML = '<summary>Veszélyes műveletek – törlési és visszaállítási puska</summary><p class="muted" style="font-size:14px">Csak laborban vagy tervezett karbantartáskor, konzolról! A törölt startup-config és VLAN-adatbázis elveszhet. A parancsokat nem hajtjuk végre, és nem tesszük az alapkonfigurációba.</p><pre>! Ellenőrzés és mentés ELŐSZÖR:\nshow version\nshow file systems\nshow startup-config\ncopy running-config tftp:\n\n! Startup-config törlése (privilegizált EXEC mód):\nwrite erase\n! Alternatíva:\nerase startup-config\n\n! Switch VLAN-adatbázis – útvonal platformfüggő:\ndir flash:\ndelete flash:vlan.dat\n\n! Újraindítás (a mentési kérdésre ne mentsd vissza a törölt állapotot):\nreload\n\n! Egyetlen port alaphelyzetbe állítása (konfigurációs mód):\nconfigure terminal\ndefault interface GigabitEthernet0/2\nend</pre>';
+    $('#screen-cisco').append(cheat);
+    renderPresets(); calculateSubnet();
+
+    /*
+    FÁJLKEZELŐ LOGIKA – csak a fenti HTML-blokkal együtt kapcsold be.
+    Ez NEM valódi fájlszerver: a tartalom csak a lap bezárásáig él.
+    Backendhez hitelesített, gyökérkönyvtárba zárt API-műveletekre kell cserélni.
+    pageInfo.fajlok=['Fájlkezelő','Saját fájlok','Munkamenet-alapú bemutató; nincs szerveroldali tárolás.'];
+    let files=[],folderPath='';
+    function renderFiles(){
+      $('#file-list').innerHTML='<button class="btn" id="parent-folder">Gyökérmappa / '+esc(folderPath)+'</button>'+files.filter(f=>f.parent===folderPath).map(f=>'<div class="row between wrap" style="border-top:1px solid var(--line);padding:10px 0"><button class="btn" data-open="'+f.id+'">'+esc(f.name)+(f.folder?' /':'')+'</button><div class="row">'+(!f.folder?'<a class="btn" href="'+f.url+'" download="'+esc(f.name)+'">Letöltés</a>':'')+'<button class="btn" data-rename="'+f.id+'">Átnevezés</button><button class="btn danger" data-delete="'+f.id+'">Törlés</button></div></div>').join('');
+      $('#parent-folder').onclick=()=>{folderPath='';renderFiles();};
+    }
+    function addFiles(list){Array.from(list).forEach((f,i)=>files.push({id:Date.now()+i,name:f.name,parent:folderPath,url:URL.createObjectURL(f)}));renderFiles();notify('Fájlok hozzáadva ehhez a munkamenethez.');}
+    $('#file-input').onchange=e=>{addFiles(e.target.files);e.target.value='';};
+    $('#file-drop').ondragover=e=>e.preventDefault();
+    $('#file-drop').ondrop=e=>{e.preventDefault();addFiles(e.dataTransfer.files);};
+    $('#new-folder').onclick=()=>{const name=prompt('Új mappa neve:');if(name&&name.trim()&&!name.includes('/')){files.push({id:Date.now(),name:name.trim(),parent:folderPath,folder:true});renderFiles();}};
+    $('#file-list').onclick=e=>{
+      const b=e.target.closest('[data-delete],[data-rename],[data-open]');if(!b)return;
+      const id=Number(b.dataset.delete||b.dataset.rename||b.dataset.open),f=files.find(x=>x.id===id);if(!f)return;
+      if(b.hasAttribute('data-delete')){if(f.folder&&files.some(x=>x.parent===f.parent+f.name+'/')){notify('Először ürítsd ki a mappát.');return;}if(confirm('Biztosan törlöd?')){if(f.url)URL.revokeObjectURL(f.url);files=files.filter(x=>x.id!==id);}}
+      if(b.hasAttribute('data-rename')){const name=prompt('Új név:',f.name);if(name&&name.trim()&&!name.includes('/')){const oldPath=f.parent+f.name+'/';if(f.folder)files.forEach(x=>{if(x.parent.startsWith(oldPath))x.parent=f.parent+name.trim()+'/'+x.parent.slice(oldPath.length);});f.name=name.trim();}}
+      if(b.hasAttribute('data-open')&&f.folder)folderPath=f.parent+f.name+'/';
+      renderFiles();
+    };
+    renderFiles();
+    */
+    $('#menu-button').onclick = () => { const open = $('#sidebar').classList.toggle('open'); $('#menu-button').setAttribute('aria-expanded', String(open)); if (open) $('#sidebar a').focus(); };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sidebar').classList.contains('open')) { $('#sidebar').classList.remove('open'); $('#menu-button').setAttribute('aria-expanded', 'false'); $('#menu-button').focus(); } });
+    document.addEventListener('click', e => { if ($('#sidebar').classList.contains('open') && !e.target.closest('#sidebar,#menu-button')) { $('#sidebar').classList.remove('open'); $('#menu-button').setAttribute('aria-expanded', 'false'); } });
+    $('#notification-button').onclick = () => notify('Minden naprakész. Ez a statikus felület nem fogad szerverértesítéseket.');
+    $('#today').textContent = new Date().toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'long' });
+    window.addEventListener('hashchange', navigate);
+    icons(); renderProfile(); renderBookmarks(); renderProjects(); renderConfigFields(); generate(); navigate();
+  </script>
 </body>
 
 </html>
